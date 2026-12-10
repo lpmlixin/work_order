@@ -1,0 +1,123 @@
+{
+  "version": "1.0",
+  "note": "B2 检索层金标集：8 篇制造业工单知识 + 16 条相关问法 + 8 条明确无关问法。PII 均为虚构测试数据，仅用于验证脱敏。",
+  "embedding_model_expected": "text-embedding-v4",
+  "embedding_dim_expected": 1536,
+  "pii_samples": ["13812345678", "110101199001011234"],
+  "documents": [
+    {
+      "doc_no": "KB-SOP-001",
+      "title": "3号机床异响处理手册",
+      "doc_type": "sop",
+      "category": "设备维修",
+      "sensitivity": "confidential",
+      "source_uri": "sop://machine/03",
+      "source_version": "v1",
+      "content": "故障现象：3号数控机床停机，主轴运转时发出尖锐异响，伴随明显振动。处理步骤：1.立即按下急停按钮并切断设备总电源，悬挂禁止合闸标识。2.检查主轴轴承润滑油脂是否不足或变质，必要时补充指定型号润滑脂。3.检查皮带张紧度，调整至规定范围。4.检查刀具夹持是否松动，重新紧固刀柄。5.若异响持续，联系设备维修工程师到场，禁止带病运行。安全要求：检修必须断电挂牌，佩戴防护手套。报修联系电话 13812345678。"
+    },
+    {
+      "doc_no": "KB-SOP-002",
+      "title": "注塑机液压系统漏油排查",
+      "doc_type": "sop",
+      "category": "设备维修",
+      "sensitivity": "confidential",
+      "source_uri": "sop://injection/hydraulic",
+      "source_version": "v1",
+      "content": "故障现象：注塑机液压管路接头处渗漏液压油，系统压力下降导致产品成型不良。排查步骤：1.停机泄压，确认液压系统压力归零后方可作业。2.检查油管接头密封圈是否老化破损，更换同规格 O 型圈。3.检查液压油泵密封件，若轴向渗漏需更换泵体密封。4.检查油箱油位，补充至标准刻度线。5.清理地面油污，防止人员滑倒。注意事项：液压油型号为 HM-46，不同型号禁止混用。维修记录人身份证 110101199001011234。"
+    },
+    {
+      "doc_no": "KB-SOP-003",
+      "title": "工单优先级与SLA响应规范",
+      "doc_type": "policy",
+      "category": "流程规范",
+      "sensitivity": "internal",
+      "source_uri": "policy://sla/priority",
+      "source_version": "v1",
+      "content": "工单优先级分为 P1 至 P4 四级。P1 为紧急故障，生产线全面停机，15 分钟内响应，2 小时内到场；P2 为重大故障，单台关键设备停机，30 分钟内响应，4 小时内到场；P3 为一般故障，影响局部作业，2 小时内响应，8 小时内处理；P4 为咨询类，8 小时内响应，24 小时内闭环。SLA 计时从工单创建时刻开始，超时自动升级至上级主管。客户签字确认后方可关闭工单。"
+    },
+    {
+      "doc_no": "KB-SOP-004",
+      "title": "客户投诉升级处理流程",
+      "doc_type": "policy",
+      "category": "客户服务",
+      "sensitivity": "internal",
+      "source_uri": "policy://complaint/escalation",
+      "source_version": "v1",
+      "content": "客户投诉处理流程：1.一线客服 10 分钟内受理并登记工单，记录客户诉求与联系方式。2.24 小时内给出初步处理方案，若涉及质量问题转质检部门。3.客户对方案不满意或损失金额超过 5000 元，升级至客户经理。4.重大投诉升级至部门总监，48 小时内出具书面回复。5.闭环后 3 个工作日内回访确认满意度。禁止未经授权向客户承诺赔偿金额。"
+    },
+    {
+      "doc_no": "KB-SOP-005",
+      "title": "电气安全作业规范",
+      "doc_type": "sop",
+      "category": "安全规范",
+      "sensitivity": "internal",
+      "source_uri": "sop://electrical/safety",
+      "source_version": "v1",
+      "content": "电气作业必须遵守停电、验电、挂牌、装设接地线四步安全流程。1.作业前填写电气工作票，经主管审批。2.切断电源并使用验电笔确认无电。3.在开关处悬挂禁止合闸、有人工作标识牌。4.高压作业必须两人同行，一人操作一人监护。5.作业完成清点工具，确认无误后拆除接地线并恢复送电。严禁带电检修，严禁单人作业。急救电话 120。"
+    },
+    {
+      "doc_no": "KB-SOP-006",
+      "title": "备件领用与库存管理规则",
+      "doc_type": "policy",
+      "category": "仓储管理",
+      "sensitivity": "internal",
+      "source_uri": "policy://spare/inventory",
+      "source_version": "v1",
+      "content": "备件领用流程：1.维修人员根据工单需求在系统提交备件申请，注明设备编号与备件型号。2.仓管员核对库存，常用备件 4 小时内发放，非常用备件 24 小时内采购。3.领用时须签字确认，贵重备件需主管审批。4.更换下的旧件必须回收，标注故障原因后入库。5.每月 25 日盘点，账实不符超过 3% 需追溯原因。安全库存低于下限自动触发采购预警。"
+    },
+    {
+      "doc_no": "KB-SOP-007",
+      "title": "系统账号与权限申请流程",
+      "doc_type": "policy",
+      "category": "IT支持",
+      "sensitivity": "internal",
+      "source_uri": "policy://it/account",
+      "source_version": "v1",
+      "content": "系统账号权限申请流程：1.新员工入职由 HR 提交账号开通工单，注明岗位与所需系统。2.部门主管审批后，IT 管理员按最小权限原则创建账号并分配角色。3.权限变更需重新提交工单，禁止口头申请。4.员工离职当日，HR 通知 IT 禁用账号并回收权限。5.每季度复核一次权限，清理冗余授权。所有账号操作留痕审计，密码长度不少于 12 位并每 90 天更换。"
+    },
+    {
+      "doc_no": "KB-SOP-008",
+      "title": "设备定期保养计划说明",
+      "doc_type": "sop",
+      "category": "设备维护",
+      "sensitivity": "internal",
+      "source_uri": "sop://maintenance/plan",
+      "source_version": "v1",
+      "content": "设备保养分为日常点检、月度保养和年度大修。日常点检由操作工每班执行，检查油位、温度、异响和紧固状态，记录点检表。月度保养由维修工执行，包含润滑注油、皮带调整、电气接线检查，每月最后一周完成。年度大修停产进行，更换易损件、校准精度、评估设备状态。保养完成后在设备台账登记，下次保养日期自动顺延。连续两次点检异常的设备列入重点观察名单。"
+    }
+  ],
+  "queries": [
+    {"id": "Q01", "text": "3号机床停机有异响怎么处理", "expected_doc_nos": ["KB-SOP-001"], "relevant": true},
+    {"id": "Q02", "text": "主轴轴承润滑不足导致异响怎么办", "expected_doc_nos": ["KB-SOP-001"], "relevant": true},
+    {"id": "Q03", "text": "检修设备前需要断电挂牌吗", "expected_doc_nos": ["KB-SOP-001", "KB-SOP-005"], "relevant": true},
+    {"id": "Q04", "text": "注塑机液压油泄漏如何排查", "expected_doc_nos": ["KB-SOP-002"], "relevant": true},
+    {"id": "Q05", "text": "液压油泵密封件更换步骤", "expected_doc_nos": ["KB-SOP-002"], "relevant": true},
+    {"id": "Q06", "text": "P2工单要求多少分钟内响应", "expected_doc_nos": ["KB-SOP-003"], "relevant": true},
+    {"id": "Q07", "text": "工单优先级是怎么划分的", "expected_doc_nos": ["KB-SOP-003"], "relevant": true},
+    {"id": "Q08", "text": "SLA超时会自动升级给主管吗", "expected_doc_nos": ["KB-SOP-003"], "relevant": true},
+    {"id": "Q09", "text": "客户投诉损失超过5000元要怎么升级", "expected_doc_nos": ["KB-SOP-004"], "relevant": true},
+    {"id": "Q10", "text": "投诉处理完成后多久做回访", "expected_doc_nos": ["KB-SOP-004"], "relevant": true},
+    {"id": "Q11", "text": "电气作业为什么必须挂牌验电", "expected_doc_nos": ["KB-SOP-005"], "relevant": true},
+    {"id": "Q12", "text": "高压电气作业可以一个人操作吗", "expected_doc_nos": ["KB-SOP-005"], "relevant": true},
+    {"id": "Q13", "text": "备件安全库存不够会触发什么", "expected_doc_nos": ["KB-SOP-006"], "relevant": true},
+    {"id": "Q14", "text": "员工离职后系统账号什么时候禁用", "expected_doc_nos": ["KB-SOP-007"], "relevant": true},
+    {"id": "Q15", "text": "申请系统权限需要谁审批", "expected_doc_nos": ["KB-SOP-007"], "relevant": true},
+    {"id": "Q16", "text": "设备保养分为哪几个级别", "expected_doc_nos": ["KB-SOP-008"], "relevant": true},
+    {"id": "N01", "text": "今天天气怎么样", "expected_doc_nos": [], "relevant": false},
+    {"id": "N02", "text": "红烧肉怎么做才好吃", "expected_doc_nos": [], "relevant": false},
+    {"id": "N03", "text": "股票基金应该怎么选", "expected_doc_nos": [], "relevant": false},
+    {"id": "N04", "text": "孩子上幼儿园需要准备什么材料", "expected_doc_nos": [], "relevant": false},
+    {"id": "N05", "text": "北京有哪些好玩的景点", "expected_doc_nos": [], "relevant": false},
+    {"id": "N06", "text": "感冒了应该吃什么药", "expected_doc_nos": [], "relevant": false},
+    {"id": "N07", "text": "手机截图怎么操作", "expected_doc_nos": [], "relevant": false},
+    {"id": "N08", "text": "世界杯决赛几点开始", "expected_doc_nos": [], "relevant": false},
+    {"id": "H01", "text": "3号机床的生产厂家和采购价格", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H02", "text": "主轴轴承型号规格对照表在哪里", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H03", "text": "注塑机漏油报警代码E001含义", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H04", "text": "SLA协议的法务条款由谁起草", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H05", "text": "电气作业操作证的报考条件", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H06", "text": "备件仓库的租金和租赁合同", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H07", "text": "客户投诉专线电话号码是多少", "expected_doc_nos": [], "relevant": false, "stress": true},
+    {"id": "H08", "text": "设备保养记录的Excel模板下载", "expected_doc_nos": [], "relevant": false, "stress": true}
+  ]
+}
