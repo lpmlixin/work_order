@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #fff; }
+  .login-wrap { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; }
+  .hero {
+    background: linear-gradient(150deg, var(--green-800), var(--green-900) 55%, #0a3623);
+    color: #fff; padding: 56px 64px; display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; width:520px; height:520px; border-radius:50%;
+    background: radial-gradient(circle, rgba(75,189,136,.28), transparent 68%);
+    top:-140px; right:-160px;
+  }
+  .hero::after {
+    content:''; position:absolute; width:380px; height:380px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.08); bottom:-120px; left:-90px;
+  }
+  .hero .brand { border: 0; padding: 0; position: relative; z-index: 1; }
+  .hero-center { margin: auto 0; position: relative; z-index: 1; }
+  .hero-center h1 { font-size: 40px; line-height: 1.3; font-weight: 800; letter-spacing: -.5px; }
+  .hero-center h1 em { font-style: normal; color: var(--green-300); }
+  .hero-center p { font-size: 15px; opacity: .72; margin-top: 18px; max-width: 420px; line-height: 1.9; }
+  .feat { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .feat span { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); padding: 8px 14px; border-radius: 20px; font-size: 12px; }
+  .hero-foot { font-size: 12px; opacity: .45; position: relative; z-index: 1; }
+
+  .login-panel { display: grid; place-items: center; padding: 40px; }
+  .form-box { width: 100%; max-width: 380px; }
+  .form-box h2 { font-size: 26px; font-weight: 800; }
+  .form-box .welcome { color: var(--ink-500); margin: 8px 0 32px; font-size: 13px; }
+  .form-box .field label { font-size: 12px; }
+  .row-between { display:flex; align-items:center; justify-content:space-between; font-size:12px; margin: 4px 0 24px; }
+  .checkbox { display:flex; align-items:center; gap:7px; color:var(--ink-500); cursor:pointer; }
+  .checkbox i { width:15px; height:15px; border:1px solid var(--green-500); border-radius:4px; display:inline-grid; place-items:center; background:var(--green-500); color:#fff; font-size:11px; font-style:normal; }
+  .link { color: var(--green-600); text-decoration: none; font-weight: 600; }
+  .divider-text { display:flex; align-items:center; gap:12px; color:var(--ink-300); font-size:11px; margin:24px 0; }
+  .divider-text::before, .divider-text::after { content:''; flex:1; height:1px; background:var(--line); }
+  .demo-tip { margin-top:22px; background:var(--green-50); border:1px solid var(--green-100); border-radius:var(--r-md); padding:12px 14px; font-size:12px; color:var(--green-800); }
+  .demo-tip b { color:var(--green-900); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 02</b> 登录页 —— JWT 认证 / 租户隔离
+  <span class="spacer"></span><a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="login-wrap">
+  <!-- 品牌插画区 -->
+  <section class="hero">
+    <div class="brand">
+      <div class="logo">智</div>
+      <div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div>
+    </div>
+    <div class="hero-center">
+      <h1>让每一张工单<br>都有<em>智慧</em>的答案</h1>
+      <p>AI 智能起草 · 人工审核把关 · 全流程证据可追溯。从报修到验收，让制造业服务更高效、更合规。</p>
+      <div class="feat">
+        <span> AI 辅助起草</span><span>◈ 人工闸门</span><span>▤ 证据链回放</span><span> 数据驱动路由</span>
+      </div>
+    </div>
+    <div class="hero-foot">© 2026 智能工单系统 · 制造业服务数字化</div>
+  </section>
+
+  <!-- 登录表单区 -->
+  <section class="login-panel">
+    <div class="form-box">
+      <h2>欢迎回来 </h2>
+      <p class="welcome">登录后继续处理您的工单</p>
+      <form onsubmit="return false">
+        <div class="field">
+          <label>工号 / 用户名</label>
+          <div class="input-icon"><span class="ic">◉</span><input class="input" placeholder="请输入工号或用户名" value="service01"></div>
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <div class="input-icon"><span class="ic">▣</span><input class="input" type="password" placeholder="请输入密码" value="••••••••"></div>
+        </div>
+        <div class="row-between">
+          <label class="checkbox"><i>·</i> 记住我</label>
+          <a class="link" href="#">忘记密码？</a>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block">登 录</button>
+      </form>
+      <div class="divider-text">或</div>
+      <button class="btn btn-ghost btn-block">企业微信扫码登录</button>
+      <div class="demo-tip">
+        <b>演示账号</b>：service01 / 123456（客服）· admin / 123456（管理员）<br>
+        不同角色登录后可见菜单与按钮按权限动态显示。
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
