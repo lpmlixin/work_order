@@ -1,0 +1,111 @@
+{
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "business_hours_same_day",
+      "ok": true,
+      "detail": "=540.0min (expect ~540)"
+    },
+    {
+      "name": "business_hours_skip_weekend",
+      "ok": true,
+      "detail": "=0.0min"
+    },
+    {
+      "name": "natural_minutes_fallback",
+      "ok": true,
+      "detail": "=3780.0min"
+    },
+    {
+      "name": "suspension_minutes_nonneg",
+      "ok": true,
+      "detail": "=0.0min (seed无挂起应为0)"
+    },
+    {
+      "name": "sla_dry_run_detects_overdue",
+      "ok": true,
+      "detail": "escalated=4 skipped=28"
+    },
+    {
+      "name": "sla_dry_run_no_audit",
+      "ok": true,
+      "detail": "audit before=30 after=30"
+    },
+    {
+      "name": "sla_dry_run_idempotent_skip",
+      "ok": true,
+      "detail": "real escalated=4; afterwards dry_run escalated=0 skipped=32"
+    },
+    {
+      "name": "sla_escalation_levels",
+      "ok": true,
+      "detail": "levels=[(1, 30), (2, 120)]"
+    },
+    {
+      "name": "sla_elapsed_exceeds_limit",
+      "ok": true,
+      "detail": "elapsed=484.3min > response=120min"
+    },
+    {
+      "name": "qc_rule_missing_fields",
+      "ok": true,
+      "detail": "result=rework issues=2"
+    },
+    {
+      "name": "qc_idempotent_replay",
+      "ok": true,
+      "detail": "inspection_id=24"
+    },
+    {
+      "name": "qc_rule_pass",
+      "ok": true,
+      "detail": "result=pass"
+    },
+    {
+      "name": "qc_no_auto_close_default",
+      "ok": true,
+      "detail": "QC_AUTO_CLOSE=false"
+    },
+    {
+      "name": "qc_llm_channel",
+      "ok": true,
+      "detail": "source=llm attempts=1"
+    },
+    {
+      "name": "qc_llm_degrade_to_rule",
+      "ok": true,
+      "detail": "degraded=True"
+    },
+    {
+      "name": "metrics_keys",
+      "ok": true,
+      "detail": "keys=12"
+    },
+    {
+      "name": "metrics_tenant_isolated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "metrics_sla_realtime",
+      "ok": true,
+      "detail": "dist={} audit=34"
+    },
+    {
+      "name": "metrics_rate_in_range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "http_metrics",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "http_quality_result",
+      "ok": true,
+      "detail": "HTTP 200"
+    }
+  ]
+}
