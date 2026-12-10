@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能工单系统 · UI 设计稿索引</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: linear-gradient(160deg, #f5f8f6, #eaf3ee); min-height:100vh; }
+  .wrap { max-width:1080px; margin:0 auto; padding:48px 32px 80px; }
+  .hero { text-align:center; margin-bottom:44px; }
+  .hero .logo-big {
+    width:64px;height:64px;border-radius:18px;margin:0 auto 18px;
+    background:linear-gradient(135deg,var(--green-400),var(--green-700));
+    display:grid;place-items:center;color:#fff;font-size:30px;font-weight:800;
+    box-shadow:0 10px 30px rgba(31,138,85,.28);
+  }
+  .hero h1 { font-size:30px; font-weight:800; letter-spacing:-.5px; }
+  .hero p { color:var(--ink-500); margin-top:10px; font-size:14px; }
+  .hero .chips { margin-top:16px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .hero .chips span { background:#fff; border:1px solid var(--line); padding:5px 13px; border-radius:16px; font-size:12px; color:var(--ink-700); }
+  .pages { display:grid; grid-template-columns: repeat(2, 1fr); gap:18px; }
+  .page-card {
+    background:#fff; border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:22px; text-decoration:none; color:inherit; box-shadow:var(--shadow-sm);
+    transition:.2s; display:block; position:relative; overflow:hidden;
+  }
+  .page-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--green-300); }
+  .page-card .num {
+    position:absolute; right:18px; top:14px; font-size:40px; font-weight:800;
+    color:var(--green-50); line-height:1;
+  }
+  .page-card .ic {
+    width:42px;height:42px;border-radius:12px;background:var(--green-50);color:var(--green-600);
+    display:grid;place-items:center;font-size:20px;margin-bottom:14px;
+  }
+  .page-card h3 { font-size:16px; font-weight:700; }
+  .page-card p { font-size:12.5px; color:var(--ink-500); margin-top:6px; line-height:1.6; }
+  .page-card .tags { margin-top:14px; display:flex; gap:6px; flex-wrap:wrap; }
+  .page-card .tags span { font-size:11px; background:var(--surface-2); border:1px solid var(--line); padding:2px 9px; border-radius:10px; color:var(--ink-500); }
+  .page-card.core { border-color:var(--green-300); background:linear-gradient(135deg,#fff, var(--green-50)); }
+  .page-card.core .ic { background:var(--green-600); color:#fff; }
+  .core-badge { position:absolute; top:0; right:0; background:var(--green-600); color:#fff; font-size:10px; padding:4px 12px; border-radius:0 0 0 10px; font-weight:700; }
+  .note { margin-top:32px; background:#fff; border:1px solid var(--line); border-radius:var(--r-lg); padding:20px 24px; }
+  .note h4 { font-size:14px; margin-bottom:10px; }
+  .note ul { margin-left:18px; font-size:12.5px; color:var(--ink-500); line-height:1.9; }
+  .note b { color:var(--green-700); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo-big">智</div>
+    <h1>智能工单系统 · UI 设计稿</h1>
+    <p>绿色极简风 · 6 张核心页面 · 前端工程 实现前的设计确认稿</p>
+    <div class="chips">
+      <span> AI 起草</span><span>◈ 人工闸门</span><span>· 审核后发送</span><span>⏰ 催单</span><span>◎ 纠错</span><span>▥ 看板</span>
+    </div>
+  </div>
+
+  <div class="pages">
+    <a class="page-card core" href="01-review-gate.html">
+      <span class="core-badge">本次改造核心</span>
+      <span class="num">01</span>
+      <div class="ic"></div>
+      <h3>审核闸门工作台</h3>
+      <p>AI 草稿 → 可编辑 → 置信度/证据核对 → 审核并发布。风险可控闭环的主界面。</p>
+      <div class="tags"><span>可编辑草稿</span><span>四信号</span><span>证据链</span><span>发布</span></div>
+    </a>
+
+    <a class="page-card" href="02-login.html">
+      <span class="num">02</span>
+      <div class="ic">◉</div>
+      <h3>登录页</h3>
+      <p>JWT 认证、租户隔离，角色决定菜单与按钮可见性。</p>
+      <div class="tags"><span>登录</span><span>RBAC</span></div>
+    </a>
+
+    <a class="page-card" href="03-ticket-list.html">
+      <span class="num">03</span>
+      <div class="ic">▤</div>
+      <h3>工单列表</h3>
+      <p>统计卡、多维筛选、状态/优先级/SLA 预警，读时脱敏展示。</p>
+      <div class="tags"><span>展示</span><span>筛选</span><span>SLA</span><span>脱敏</span></div>
+    </a>
+
+    <a class="page-card" href="04-dashboard.html">
+      <span class="num">04</span>
+      <div class="ic">▥</div>
+      <h3>数据看板</h3>
+      <p>工单趋势、分类分布、智能体质量、质检与发布指标。</p>
+      <div class="tags"><span>看板</span><span>指标</span><span>图表</span></div>
+    </a>
+
+    <a class="page-card" href="05-ticket-detail.html">
+      <span class="num">05</span>
+      <div class="ic">▧</div>
+      <h3>工单详情</h3>
+      <p>工单信息、AI 建议、处理时间线、催单、对客回复记录。</p>
+      <div class="tags"><span>详情</span><span>催单</span><span>时间线</span><span>回复</span></div>
+    </a>
+
+    <a class="page-card" href="06-feedback.html">
+      <span class="num">06</span>
+      <div class="ic">◎</div>
+      <h3>纠错池</h3>
+      <p>人工纠错进入金标池，供 ROC 标定与模型迭代。</p>
+      <div class="tags"><span>纠错</span><span>金标</span><span>ROC</span></div>
+    </a>
+  </div>
+
+  <div class="note">
+    <h4>设计说明</h4>
+    <ul>
+      <li><b>视觉</b>：绿色极简，主色 #1F8A55，低饱和、留白充分、圆角卡片 + 轻阴影。</li>
+      <li><b>核心闭环</b>：AI 永不直接对客发送——草稿必须经人工 approve/edit 审核后，客服显式点击「审核并发布」，才写入对客回复并通知报修人（01 号稿）。</li>
+      <li><b>风险可控</b>：只读/低风险操作自动执行；对外发送、配置变更等高风险动作必须人工闸门 + 审计留痕。</li>
+      <li><b>数据驱动</b>：通知规则、角色权限前端可配置（本次 V3 已备好接口）。</li>
+      <li>确认设计稿后，将按此视觉规范转为 <b>前端工程</b> 工程并与后端 API 端到端集成。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
