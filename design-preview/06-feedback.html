@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纠错池 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .fb-item { padding:14px 0; border-bottom:1px solid var(--line-soft); }
+  .fb-item:last-child{border:0}
+  .fb-tag { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--green-50); color:var(--green-700); }
+  .absorbed { color:var(--green-600); font-weight:600; }
+  .pending { color:var(--warning); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 06</b> 纠错池 —— 人工纠错 → 金标扩充 / ROC 标定
+  <span class="spacer"></span><a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">智</div><div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div></div>
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <a class="nav-item" href="#"><span class="ic">▦</span> 工单看板</a>
+      <a class="nav-item" href="03-ticket-list.html"><span class="ic">▤</span> 工单列表</a>
+      <a class="nav-item" href="01-review-gate.html"><span class="ic"></span> 审核闸门 <span class="badge-mini">6</span></a>
+      <div class="nav-group">智能体</div>
+      <a class="nav-item" href="#"><span class="ic"></span> AI 起草记录</a>
+      <a class="nav-item" href="#"><span class="ic">◈</span> 质检复核</a>
+      <a class="nav-item active" href="#"><span class="ic">◎</span> 纠错池</a>
+      <div class="nav-group">管理</div>
+      <a class="nav-item" href="#"><span class="ic"></span> 通知规则</a>
+      <a class="nav-item" href="#"><span class="ic">◉</span> 角色权限</a>
+      <a class="nav-item" href="04-dashboard.html"><span class="ic">▥</span> 数据看板</a>
+    </nav>
+    <div class="foot">Demo 租户 · v3.1</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">智能体 / <b>纠错池</b></div>
+      <div class="spacer"></div>
+      <div class="avatar">服</div>
+      <div class="user-meta"><div class="n">客服小林</div><div class="r">客服专员</div></div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><h1>纠错池</h1><p>人工纠错进入金标池，供置信度 ROC 标定与模型迭代使用</p></div></div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="label"><span class="ic">◎</span> 纠错总数</div><div class="value">24</div><div class="delta">金标集当前 24 条</div></div>
+        <div class="stat"><div class="label"><span class="ic">·</span> 已吸收</div><div class="value">18</div><div class="delta">用于标定</div></div>
+        <div class="stat"><div class="label"><span class="ic">◷</span> 待吸收</div><div class="value">6</div><div class="delta">等待批处理</div></div>
+        <div class="stat"><div class="label"><span class="ic"></span> ROC 样本</div><div class="value" style="color:var(--warning)">2</div><div class="delta">距阈值 50 条</div></div>
+      </div>
+
+      <div class="grid-7-5">
+        <section class="card card-pad">
+          <div class="card-title"><span class="ripple"></span>纠错记录</div>
+          <div class="divider"></div>
+          <div class="fb-item">
+            <div class="flex gap-3"><span class="tno mono">GD1130151946</span><span class="fb-tag">纠正分类</span><div class="spacer"></div><span class="absorbed tiny">· 已吸收</span></div>
+            <div style="font-size:12.5px;margin-top:6px">AI 分类=设备 → 人工纠正为 <b>质量</b> · 操作人：质检员</div>
+          </div>
+          <div class="fb-item">
+            <div class="flex gap-3"><span class="tno mono">GD1130156102</span><span class="fb-tag">纠正方案</span><div class="spacer"></div><span class="pending tiny">◷ 待吸收</span></div>
+            <div style="font-size:12.5px;margin-top:6px">AI 草稿遗漏退款金额复核步骤 · 操作人：财务</div>
+          </div>
+          <div class="fb-item">
+            <div class="flex gap-3"><span class="tno mono">GD1130158821</span><span class="fb-tag">纠正优先级</span><div class="spacer"></div><span class="absorbed tiny">· 已吸收</span></div>
+            <div style="font-size:12.5px;margin-top:6px">P2 → P1（重复故障应升级） · 操作人：值班主管</div>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <div class="card-title" style="font-size:13px"><span class="ripple"></span>提交纠错</div>
+          <div class="divider"></div>
+          <div class="field"><label>工单号</label><input class="input" placeholder="GD..."></div>
+          <div class="field"><label>纠错目标</label><select class="select"><option>分类 / category</option><option>优先级 / priority</option><option>方案 / solution</option></select></div>
+          <div class="field"><label>纠正说明</label><textarea class="textarea" placeholder="描述 AI 错在哪里，正确应该是什么"></textarea></div>
+          <button class="btn btn-primary btn-block">提交到纠错池</button>
+          <div class="tiny muted" style="margin-top:10px">提交后进入金标池，需管理员批量吸收后才参与阈值标定。</div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
