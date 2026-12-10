@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据看板 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .chart-box { padding:20px; }
+  .bars { display:flex; align-items:flex-end; gap:14px; height:180px; padding-top:20px; border-bottom:1px solid var(--line); }
+  .bars .col { flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end; }
+  .bars .bar { width:100%; max-width:36px; border-radius:6px 6px 0 0; background:linear-gradient(180deg,var(--green-400),var(--green-600)); transition:.2s; }
+  .bars .bar.alt { background:linear-gradient(180deg,#9ecfb5,var(--green-300)); }
+  .bars .lb { font-size:11px; color:var(--ink-400); }
+  .donut-row { display:flex; align-items:center; gap:24px; }
+  .donut { width:150px; height:150px; border-radius:50%; flex:0 0 150px;
+    background: conic-gradient(var(--green-600) 0 42%, var(--green-300) 42% 66%, #d98a13 66% 84%, #7b5bc4 84% 94%, #cbd5cf 94% 100%);
+    display:grid; place-items:center; position:relative; }
+  .donut::after { content:''; width:96px; height:96px; border-radius:50%; background:#fff; position:absolute; }
+  .donut .ct { position:relative; z-index:1; text-align:center; }
+  .donut .ct .n { font-size:24px; font-weight:800; }
+  .donut .ct .l { font-size:11px; color:var(--ink-400); }
+  .legend { flex:1; }
+  .legend .li { display:flex; align-items:center; gap:9px; font-size:12px; margin:11px 0; }
+  .legend .sw { width:11px; height:11px; border-radius:3px; flex:0 0 11px; }
+  .legend .nm { color:var(--ink-700); }
+  .legend .vl { margin-left:auto; font-weight:700; }
+  .kv-line { display:flex; justify-content:space-between; font-size:12px; padding:10px 0; border-bottom:1px dashed var(--line); }
+  .kv-line:last-child{border:0}
+  .progress-line { height:7px; border-radius:4px; background:var(--line); overflow:hidden; margin-top:7px;}
+  .progress-line i{display:block;height:100%;border-radius:4px;background:var(--green-500);}
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 04</b> 数据看板 —— SLA / 质检 / 工具性能 / 智能体指标
+  <span class="spacer"></span><a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">智</div><div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div></div>
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <a class="nav-item" href="#"><span class="ic">▦</span> 工单看板</a>
+      <a class="nav-item" href="03-ticket-list.html"><span class="ic">▤</span> 工单列表</a>
+      <a class="nav-item" href="01-review-gate.html"><span class="ic"></span> 审核闸门 <span class="badge-mini">6</span></a>
+      <div class="nav-group">智能体</div>
+      <a class="nav-item" href="#"><span class="ic"></span> AI 起草记录</a>
+      <a class="nav-item" href="#"><span class="ic">◈</span> 质检复核</a>
+      <div class="nav-group">管理</div>
+      <a class="nav-item" href="#"><span class="ic"></span> 通知规则</a>
+      <a class="nav-item" href="#"><span class="ic">◉</span> 角色权限</a>
+      <a class="nav-item active" href="#"><span class="ic">▥</span> 数据看板</a>
+    </nav>
+    <div class="foot">Demo 租户 · v3.1</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">管理 / <b>数据看板</b></div>
+      <div class="spacer"></div>
+      <select class="select" style="width:auto;padding:7px 12px"><option>近 7 天</option><option>近 30 天</option></select>
+      <div class="avatar">服</div>
+      <div class="user-meta"><div class="n">客服小林</div><div class="r">客服专员</div></div>
+    </header>
+    <main class="content">
+      <div class="page-head"><div><h1>数据看板</h1><p>运营指标 + 智能体运行质量（灰度期实时口径）</p></div></div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="label"><span class="ic">▤</span> 工单总量</div><div class="value">1,284</div><div class="delta">本月 <span class="up">↑ 12%</span></div></div>
+        <div class="stat"><div class="label"><span class="ic">·</span> 按时解决率</div><div class="value">94.2%</div><div class="delta">目标 92% · <span class="down">达标</span></div></div>
+        <div class="stat"><div class="label"><span class="ic"></span> AI 有据起草率</div><div class="value">100%</div><div class="delta">影子评测 7/7</div></div>
+        <div class="stat"><div class="label"><span class="ic"></span> 工具层 P50</div><div class="value">48<span style="font-size:14px">ms</span></div><div class="delta">延迟主要在 LLM</div></div>
+      </div>
+
+      <div class="grid-7-5">
+        <section class="card chart-box">
+          <div class="flex" style="margin-bottom:8px"><div class="card-title"><span class="ripple"></span>工单量趋势</div><div class="spacer"></div><span class="tiny muted">按日 · 近 7 天</span></div>
+          <div class="bars">
+            <div class="col"><div class="bar" style="height:52%"></div><span class="lb">周五</span></div>
+            <div class="col"><div class="bar" style="height:68%"></div><span class="lb">周六</span></div>
+            <div class="col"><div class="bar alt" style="height:40%"></div><span class="lb">周日</span></div>
+            <div class="col"><div class="bar" style="height:78%"></div><span class="lb">周一</span></div>
+            <div class="col"><div class="bar" style="height:92%"></div><span class="lb">周二</span></div>
+            <div class="col"><div class="bar alt" style="height:60%"></div><span class="lb">周三</span></div>
+            <div class="col"><div class="bar alt" style="height:35%"></div><span class="lb">周四</span></div>
+          </div>
+          <div class="divider"></div>
+          <div class="flex gap-4 wrap tiny">
+            <span class="flex gap-2"><i style="width:10px;height:10px;border-radius:3px;background:var(--green-600);display:inline-block"></i> 新建工单</span>
+            <span class="flex gap-2"><i style="width:10px;height:10px;border-radius:3px;background:var(--green-300);display:inline-block"></i> 已关闭</span>
+          </div>
+        </section>
+
+        <section class="card chart-box">
+          <div class="card-title" style="margin-bottom:18px"><span class="ripple"></span>工单分类分布</div>
+          <div class="donut-row">
+            <div class="donut"><div class="ct"><div class="n">1,284</div><div class="l">总工单</div></div></div>
+            <div class="legend">
+              <div class="li"><span class="sw" style="background:var(--green-600)"></span><span class="nm">设备类</span><span class="vl">42%</span></div>
+              <div class="li"><span class="sw" style="background:var(--green-300)"></span><span class="nm">质量类</span><span class="vl">24%</span></div>
+              <div class="li"><span class="sw" style="background:#d98a13"></span><span class="nm">财务类</span><span class="vl">18%</span></div>
+              <div class="li"><span class="sw" style="background:#7b5bc4"></span><span class="nm">安全类</span><span class="vl">10%</span></div>
+              <div class="li"><span class="sw" style="background:#cbd5cf"></span><span class="nm">其他</span><span class="vl">6%</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px">
+        <section class="card card-pad">
+          <div class="card-title" style="font-size:13px"><span class="ripple"></span>SLA 超时分布</div>
+          <div class="tiny muted" style="margin:6px 0 14px">按当前真实超时工单实时推导</div>
+          <div class="kv-line"><span>一级超时（30min）</span><b>2</b></div>
+          <div class="kv-line"><span>二级超时（120min）</span><b class="sla-warn">1</b></div>
+          <div class="kv-line"><span>历史升级累计</span><b>6</b></div>
+        </section>
+        <section class="card card-pad">
+          <div class="card-title" style="font-size:13px"><span class="ripple"></span>智能体质量</div>
+          <div style="margin-top:14px">
+            <div class="tiny flex"><span>分类准确率（LLM）</span><b class="spacer" style="text-align:right">100%</b></div>
+            <div class="progress-line"><i style="width:100%"></i></div>
+          </div>
+          <div style="margin-top:14px">
+            <div class="tiny flex"><span>无据拒答率</span><b class="spacer" style="text-align:right">100%</b></div>
+            <div class="progress-line"><i style="width:100%"></i></div>
+          </div>
+          <div style="margin-top:14px">
+            <div class="tiny flex"><span>PII 泄漏</span><b class="spacer" style="text-align:right;color:var(--green-600)">0</b></div>
+            <div class="progress-line"><i style="width:2%"></i></div>
+          </div>
+        </section>
+        <section class="card card-pad">
+          <div class="card-title" style="font-size:13px"><span class="ripple"></span>质检与发布</div>
+          <div class="kv-line"><span>AI 质检通过</span><b>128</b></div>
+          <div class="kv-line"><span>人工复核采纳</span><b>96%</b></div>
+          <div class="kv-line"><span>审核后发布回复</span><b>74</b></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
