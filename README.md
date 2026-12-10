@@ -53,7 +53,7 @@ gongdan/
 
 ---
 
-## 1. 安装依赖
+## 1. 安装依赖（你执行）
 
 ```powershell
 cd D:\AI\python\gongdan
@@ -64,7 +64,7 @@ python -m pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/sim
 
 ---
 
-## 2. 配置 .env
+## 2. 配置 .env（你执行）
 
 ```powershell
 Copy-Item .env.example .env
@@ -93,7 +93,7 @@ python -m py_compile app/models/generated.py
 
 ---
 
-## 4. 启动 API
+## 4. 启动 API（你执行）
 
 ```powershell
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
@@ -228,13 +228,13 @@ try { Invoke-RestMethod -Uri "http://127.0.0.1:8000/api/tickets/$no/assign" -Hea
 
 ---
 
-## 5.5 B2 知识库接口
+## 5.5 B2 知识库接口（你执行）
 
 > B2 在 B1 基线上新增，涉及两张表：`knowledge_documents`（已建）+ 审计。
 > 权限：入库需 `knowledge:edit`，检索需 `knowledge:view`——种子里只有 `kb_admin` 角色有，
 > 已补一个演示账号 `kbadmin / Init@123456`（见种子脚本第 10 节）。
 
-### 准备：补种 kbadmin（幂等）
+### 准备：补种 kbadmin（你执行，幂等）
 你之前灌过旧版种子，没有 kbadmin。二选一：
 - **重灌整个种子脚本**（幂等，推荐）：
   ```powershell
@@ -328,7 +328,7 @@ tenant/model 全在 SQL 层过滤；扩展/索引异常自动降级 app-bigram�
 
 ---
 
-## 5.6 工单时间线 / 进度查询 / 催单（B3 前置）
+## 5.6 工单时间线 / 进度查询 / 催单（B3 前置，你执行）
 
 > 零 DDL 变更：`audit_events`（只追加不可改）天然是 timeline 数据源；催单复用已有 `notifications` 表。
 
@@ -365,7 +365,7 @@ venv\Scripts\python .\scripts\smoke_timeline.py
 
 ---
 
-## 5.7 B3 分类器 + RAG 起草 + 人工闸门
+## 5.7 B3 分类器 + RAG 起草 + 人工闸门（你执行）
 
 > 基线 `B2-final-check`。设计见 `eval/B3_设计方案.md`，评测见 `eval/B3_影子评测报告.md`。
 > 语义：AI 只给建议落 `tickets.ai_*`（`ai_review_status='pending'`），不替代人工决策。
@@ -421,7 +421,7 @@ venv\Scripts\python .\scripts\eval_shadow.py    # 影子评测（约 2 分钟）
 
 ---
 
-## 5.8 可控智能化（原 B4）+ 灰度回流
+## 5.8 可控智能化（原 B4）+ 灰度回流（你执行）
 
 > **命名说明**：`B4` 是本项目早期开发批次的代号（B1 骨架 / B2 知识库 / B3 起草 / B4 受控自动化 / B5 收尾），
 > 不是业务概念。对外统一改称「**可控智能化**」：接口前缀 `/api/automation`、模块 `automation.py`、
@@ -513,7 +513,7 @@ venv\Scripts\python .\scripts\eval_dashboard.py
 
 ---
 
-## 5.10 V3：RBAC 数据驱动 + 通用通知 + 读时脱敏
+## 5.10 V3：RBAC 数据驱动 + 通用通知 + 读时脱敏（你执行）
 
 > 解决三件事：① 前端可自定义角色并参与状态流转；②「什么问题通知谁」由规则表配置；③ 读工单默认全脱敏、白名单放行。
 
@@ -569,7 +569,7 @@ venv\Scripts\python .\scripts\eval_v3.py    # 30/30 PASS（权限码流转/角�
 
 ---
 
-## 6. LangGraph 编排冒烟
+## 6. LangGraph 编排冒烟（你执行）
 
 ```powershell
 python -m app.graph.cli_smoke --ticket-no GD-SMOKE-001 --setup
@@ -596,7 +596,7 @@ python -m app.graph.cli_smoke --ticket-no GD-SMOKE-001 --setup
 V2 DDL 里手写的 4 张 checkpoint 表列名与 LangGraph 官方实现不兼容
 （`checkpoint_migrations.version` 应为 `v`、`value` 应为 `blob` 等）。
 启动时日志会显示 `跳过 checkpointer 初始化：列 "v" 不存在`，B1 接口不受影响，
-但 B 部分的图持久化会失败。**先执行修正脚本**：
+但 B 部分的图持久化会失败。**先执行修正脚本**（由你执行）：
 
 ```powershell
 $env:PGCLIENTENCODING = "UTF8"
