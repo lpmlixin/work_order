@@ -1,0 +1,6 @@
+password：
+dfiof32
+
+操作ticket_db的用户：
+ticket_app
+gciuok5h
