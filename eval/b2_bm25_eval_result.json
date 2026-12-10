@@ -1,0 +1,63 @@
+{
+  "golden_version": "2.1-industrial-extended",
+  "results": [
+    {
+      "mode": "A_纯向量",
+      "engine": [
+        "vector"
+      ],
+      "recall_at_5": 1.0,
+      "recall_detail": "57/57",
+      "irrelevant_reject": "7/7",
+      "stress_reject": "1/13",
+      "stress_reject_rate": 0.0769,
+      "pii_leak": 0,
+      "rerank_degraded": 0,
+      "missed": [],
+      "false_pos": [
+        "H01",
+        "H02",
+        "H03",
+        "H04",
+        "H05",
+        "H07",
+        "H08",
+        "H09",
+        "H10",
+        "H11",
+        "H12",
+        "H13"
+      ]
+    },
+    {
+      "mode": "B_app-bigram+rerank",
+      "engine": [
+        "hybrid-rrf[app-bigram]+rerank"
+      ],
+      "recall_at_5": 1.0,
+      "recall_detail": "57/57",
+      "irrelevant_reject": "7/7",
+      "stress_reject": "13/13",
+      "stress_reject_rate": 1.0,
+      "pii_leak": 0,
+      "rerank_degraded": 0,
+      "missed": [],
+      "false_pos": []
+    },
+    {
+      "mode": "C_pgroonga+rerank",
+      "engine": [
+        "hybrid-rrf[pgroonga]+rerank"
+      ],
+      "recall_at_5": 1.0,
+      "recall_detail": "57/57",
+      "irrelevant_reject": "7/7",
+      "stress_reject": "13/13",
+      "stress_reject_rate": 1.0,
+      "pii_leak": 0,
+      "rerank_degraded": 0,
+      "missed": [],
+      "false_pos": []
+    }
+  ]
+}
