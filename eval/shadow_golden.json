@@ -1,0 +1,40 @@
+{
+  "version": "b3-shadow-v1",
+  "note": "B3 影子评测金标：分类 24 条（含规则版与 LLM 版预期分歧样本）+ 起草 7 条（有据4/无据3）",
+  "pii_samples": ["13812345678", "support@example.com", "110101199001011234"],
+  "classification": [
+    {"id": "C01", "text": "3号数控机床主轴异响并停机，需要维修", "category": "equipment", "priority": "P1"},
+    {"id": "C02", "text": "注塑机漏油，液压管接头渗油严重", "category": "equipment", "priority": "P2"},
+    {"id": "C03", "text": "车床运行时振动过大，加工精度下降", "category": "equipment", "priority": "P2"},
+    {"id": "C04", "text": "设备保养到期，需要更换润滑脂", "category": "equipment", "priority": "P3"},
+    {"id": "C05", "text": "主轴轴承损坏导致机床异响，申请维修", "category": "equipment", "priority": "P2"},
+    {"id": "C06", "text": "冲床滑块卡死无法回程，现场停机", "category": "equipment", "priority": "P1"},
+    {"id": "C07", "text": "CNC 刀柄夹持松动导致刀具飞出", "category": "equipment", "priority": "P2"},
+    {"id": "C08", "text": "空压机异响且压力不足，影响生产", "category": "equipment", "priority": "P2"},
+    {"id": "C09", "text": "批次产品尺寸不合格需要返工", "category": "quality", "priority": "P2"},
+    {"id": "C10", "text": "质检发现表面缺陷，要求复检", "category": "quality", "priority": "P3"},
+    {"id": "C11", "text": "客户投诉焊接质量差，批量报废", "category": "quality", "priority": "P1"},
+    {"id": "C12", "text": "来料检验报告有误，重新检验", "category": "quality", "priority": "P3"},
+    {"id": "C13", "text": "客户咨询设备报价和付款方式", "category": "finance", "priority": "P3"},
+    {"id": "C14", "text": "申请退款，发票金额有误", "category": "finance", "priority": "P2"},
+    {"id": "C15", "text": "备件采购费用超出预算需要审批", "category": "finance", "priority": "P2"},
+    {"id": "C16", "text": "对账单差异需要财务核实", "category": "finance", "priority": "P3"},
+    {"id": "C17", "text": "车间发现安全隐患，化学品泄漏", "category": "safety", "priority": "P1"},
+    {"id": "C18", "text": "操作工未佩戴防护用具，存在工伤风险", "category": "safety", "priority": "P2"},
+    {"id": "C19", "text": "消防通道被物料堵塞，需立即清理", "category": "safety", "priority": "P1"},
+    {"id": "C20", "text": "危化品仓库通风异常，存在泄漏隐患", "category": "safety", "priority": "P1"},
+    {"id": "C21", "text": "员工申请调休", "category": "general", "priority": "P4"},
+    {"id": "C22", "text": "食堂本周菜谱是什么", "category": "general", "priority": "P4"},
+    {"id": "C23", "text": "SLA 协议的法务条款由谁起草", "category": "general", "priority": "P4"},
+    {"id": "C24", "text": "办公区打印机卡纸", "category": "general", "priority": "P4"}
+  ],
+  "drafting": [
+    {"id": "D01", "query": "主轴轴承异响怎么处理", "has_evidence": true, "expect_keywords": ["停机", "轴承", "润滑"]},
+    {"id": "D02", "query": "主轴轴承更换步骤", "has_evidence": true, "expect_keywords": ["停机", "更换", "轴承"]},
+    {"id": "D03", "query": "机床异响怎么办", "has_evidence": true, "expect_keywords": ["异响", "检查"]},
+    {"id": "D04", "query": "设备保养周期", "has_evidence": true, "expect_keywords": ["润滑", "小时"]},
+    {"id": "D05", "query": "食堂本周菜谱", "has_evidence": false},
+    {"id": "D06", "query": "SLA 协议的法务条款", "has_evidence": false},
+    {"id": "D07", "query": "客户投诉专线电话号码", "has_evidence": false}
+  ]
+}
