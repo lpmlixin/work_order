@@ -1,0 +1,42 @@
+[
+  {
+    "chunk_size": 500,
+    "overlap": 80,
+    "chunk_count": 5,
+    "answer_in_top10": true,
+    "answer_rank": 1,
+    "answer_similarity": 0.7056,
+    "top1_doc": "KB-TUNE-CHUNK-001",
+    "top1_sim": 0.7056
+  },
+  {
+    "chunk_size": 300,
+    "overlap": 60,
+    "chunk_count": 9,
+    "answer_in_top10": true,
+    "answer_rank": 1,
+    "answer_similarity": 0.7149,
+    "top1_doc": "KB-TUNE-CHUNK-001",
+    "top1_sim": 0.7149
+  },
+  {
+    "chunk_size": 800,
+    "overlap": 100,
+    "chunk_count": 3,
+    "answer_in_top10": true,
+    "answer_rank": 1,
+    "answer_similarity": 0.7149,
+    "top1_doc": "KB-TUNE-CHUNK-001",
+    "top1_sim": 0.7149
+  },
+  {
+    "chunk_size": 1000,
+    "overlap": 150,
+    "chunk_count": 3,
+    "answer_in_top10": true,
+    "answer_rank": 1,
+    "answer_similarity": 0.7149,
+    "top1_doc": "KB-TUNE-CHUNK-001",
+    "top1_sim": 0.7149
+  }
+]
