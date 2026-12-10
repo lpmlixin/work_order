@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工单详情 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .detail-grid { display:grid; grid-template-columns: 1fr 320px; gap:20px; align-items:start; }
+  .timeline { position:relative; padding-left:8px; }
+  .timeline::before { content:''; position:absolute; left:15px; top:8px; bottom:8px; width:2px; background:var(--line); }
+  .tl-item { position:relative; padding:0 0 20px 34px; }
+  .tl-item::before { content:''; position:absolute; left:4px; top:4px; width:14px; height:14px; border-radius:50%; background:#fff; border:3px solid var(--green-400); z-index:1; }
+  .tl-item.hot::before { border-color:var(--warning); }
+  .tl-item .tt { font-size:13px; font-weight:600; }
+  .tl-item .tm { font-size:11px; color:var(--ink-400); margin:2px 0 5px; }
+  .tl-item .td { font-size:12px; color:var(--ink-500); line-height:1.6; }
+  .ai-bubble { background:var(--green-50); border:1px solid var(--green-100); border-radius:var(--r-md); padding:12px 14px; font-size:12px; color:var(--green-800); }
+  .reply-item { padding:12px 0; border-bottom:1px dashed var(--line); }
+  .reply-item:last-child{border:0}
+  .reply-item .rh { display:flex; align-items:center; gap:8px; font-size:12px; }
+  .reply-item .rb { font-size:12.5px; color:var(--ink-700); margin-top:6px; line-height:1.7; }
+  .cooldown-tip { font-size:11px; color:var(--ink-400); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 05</b> 工单详情 —— 展示 / 催单 / AI 建议 / 时间线 / 对客回复记录
+  <span class="spacer"></span><a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">智</div><div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div></div>
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <a class="nav-item" href="#"><span class="ic">▦</span> 工单看板</a>
+      <a class="nav-item active" href="03-ticket-list.html"><span class="ic">▤</span> 工单列表</a>
+      <a class="nav-item" href="01-review-gate.html"><span class="ic"></span> 审核闸门 <span class="badge-mini">6</span></a>
+      <div class="nav-group">智能体</div>
+      <a class="nav-item" href="#"><span class="ic"></span> AI 起草记录</a>
+      <a class="nav-item" href="#"><span class="ic">◈</span> 质检复核</a>
+      <div class="nav-group">管理</div>
+      <a class="nav-item" href="#"><span class="ic"></span> 通知规则</a>
+      <a class="nav-item" href="#"><span class="ic">◉</span> 角色权限</a>
+      <a class="nav-item" href="04-dashboard.html"><span class="ic">▥</span> 数据看板</a>
+    </nav>
+    <div class="foot">Demo 租户 · v3.1</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">工作台 / 工单列表 / <b>GD1130151946</b></div>
+      <div class="spacer"></div>
+      <div class="icon-btn"><span class="dot"></span></div>
+      <div class="avatar">服</div>
+      <div class="user-meta"><div class="n">客服小林</div><div class="r">客服专员</div></div>
+    </header>
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <div class="flex gap-3"><h1>3号机床主轴异响处理方案</h1><span class="badge b-blue st-raised">待复核</span><span class="badge b-red">P1</span></div>
+          <p class="mono">GD1130151946 · 设备类 · 创建于 2026-12-01 09:12</p>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" onclick="document.getElementById('remind').style.display='flex'">⏰ 催单</button>
+        <a class="btn btn-primary" href="01-review-gate.html"> 去审核发布</a>
+      </div>
+
+      <!-- 催单提示（点击催单后展示） -->
+      <div id="remind" class="notice notice-orange" style="display:none;margin-bottom:16px">
+        <span class="ic">⏰</span>
+        <div><b>催单已发送</b> · 已通知当前责任人张工（站内信）。同一工单 30 分钟内不可重复催单（冷却中）。</div>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <!-- 工单信息 -->
+          <section class="card card-pad" style="margin-bottom:20px">
+            <div class="card-title"><span class="ripple"></span>工单信息</div>
+            <div class="divider"></div>
+            <dl class="kv">
+              <dt>故障现象</dt><dd>3号机床加工时主轴部位出现异响，伴随轻微振动，已停机待检。</dd>
+              <dt>设备/型号</dt><dd>CNC-3号 / XK714</dd>
+              <dt>报修人</dt><dd>车间 · 陈师傅 <span class="tiny muted">（手机号已脱敏 138****4021）</span></dd>
+              <dt>责任人</dt><dd>张工（设备工程师）</dd>
+              <dt>所属组织</dt><dd>一车间 / 设备维护组</dd>
+              <dt>SLA 时限</dt><dd class="sla-warn">距响应时限剩 12 分钟</dd>
+            </dl>
+          </section>
+
+          <!-- AI 建议卡 -->
+          <section class="card card-pad" style="margin-bottom:20px">
+            <div class="flex"><div class="card-title"><span class="ripple"></span>AI 处理建议</div><div class="spacer"></div><span class="badge b-green">置信度 0.863</span></div>
+            <div class="divider"></div>
+            <div class="ai-bubble">
+               建议先停机检查主轴轴承，若磨损则按保养手册 4.2 节更换，更换后复测振动值至 ≤2.8mm/s。依据：EQP-MANUAL-v3 / SOP-DEVICE-07 / CASE-H-2281。
+            </div>
+            <div class="tiny muted" style="margin-top:10px">AI 建议为草稿，需人工审核后方可发布给客户 · <a class="link" href="01-review-gate.html">前往审核</a></div>
+          </section>
+
+          <!-- 时间线 -->
+          <section class="card card-pad">
+            <div class="card-title"><span class="ripple"></span>处理时间线 <span class="card-sub">（全流程可回放）</span></div>
+            <div class="divider"></div>
+            <div class="timeline">
+              <div class="tl-item"><div class="tt">工单创建</div><div class="tm">12-01 09:12 · 陈师傅</div><div class="td">报修：主轴异响</div></div>
+              <div class="tl-item"><div class="tt">AI 分类</div><div class="tm">12-01 09:12 · 系统</div><div class="td">类别=设备，优先级=P1，置信度 0.863（四信号加权）</div></div>
+              <div class="tl-item"><div class="tt">AI 起草完成</div><div class="tm">12-01 09:13 · AI 智能体</div><div class="td">命中 3 条知识库证据，生成处理方案草稿，转人工闸门</div></div>
+              <div class="tl-item hot"><div class="tt">等待人工审核</div><div class="tm">12-01 09:13 · 当前</div><div class="td">草稿已就绪，待客服审核发布</div></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右栏 -->
+        <div>
+          <section class="card card-pad" style="margin-bottom:20px">
+            <div class="card-title" style="font-size:13px"><span class="ripple"></span>对客回复记录</div>
+            <div class="divider"></div>
+            <div class="tiny muted">本工单暂无已发布回复</div>
+            <div class="notice notice-green" style="margin-top:12px">
+              <span class="ic"></span>
+              <div>审核通过后点击「审核并发布」，回复将写入此处并通知报修人。AI 不能跳过审核直接发送。</div>
+            </div>
+          </section>
+
+          <section class="card card-pad" style="margin-bottom:20px">
+            <div class="card-title" style="font-size:13px"><span class="ripple"></span>纠错反馈</div>
+            <div class="divider"></div>
+            <div class="tiny muted" style="margin-bottom:12px">发现 AI 分类或方案有误？提交纠错进入金标池。</div>
+            <div class="field" style="margin-bottom:10px">
+              <select class="select"><option>纠正分类</option><option>纠正优先级</option><option>纠正方案</option></select>
+            </div>
+            <button class="btn btn-ghost btn-block btn-sm">提交纠错</button>
+          </section>
+
+          <section class="card card-pad">
+            <div class="card-title" style="font-size:13px"><span class="ripple"></span>状态流转</div>
+            <div class="divider"></div>
+            <dl class="kv" style="font-size:12px">
+              <dt>当前</dt><dd>待复核</dd>
+              <dt>下一步</dt><dd>复核通过 → 派单</dd>
+              <dt>权限</dt><dd>flow:review_pass</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
