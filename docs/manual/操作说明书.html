@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>智能工单系统 · 操作说明书</title>
+<style>
+  :root{
+    --green-50:#eefbf3;--green-100:#d8f3e3;--green-200:#b4e7cb;--green-300:#83d5ac;
+    --green-500:#2aa568;--green-600:#1f8a55;--green-700:#176e44;--green-800:#115735;
+    --ink-900:#10241a;--ink-700:#2c4437;--ink-500:#5b7166;--ink-400:#84978c;--ink-300:#b6c4bc;
+    --line:#e3ece6;--line-soft:#eef3f0;--bg:#f5f8f6;--surface:#fff;--warn:#d98a13;--danger:#d5453b;
+    --font:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink-900);background:var(--bg);line-height:1.75;font-size:14px;-webkit-font-smoothing:antialiased}
+  .shell{display:flex;gap:0;max-width:1440px;margin:0 auto}
+  /* 侧边目录 */
+  .toc{width:236px;flex:0 0 236px;position:sticky;top:0;height:100vh;overflow:auto;padding:26px 18px;
+       background:linear-gradient(170deg,#115735,#0c4229);color:#dcefe4}
+  .toc .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .toc .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--green-300),var(--green-500));
+             display:grid;place-items:center;color:#0c4229;font-weight:800;font-size:13px}
+  .toc .t1{font-size:13px;font-weight:700;color:#fff}
+  .toc .t2{font-size:10px;opacity:.55;letter-spacing:.5px}
+  .toc a{display:block;color:#c9e3d4;font-size:12.5px;padding:5px 8px;border-radius:6px;text-decoration:none;
+         transition:background .15s,color .15s}
+  .toc a:hover{background:rgba(255,255,255,.1);color:#fff}
+  .toc .sec{font-size:10px;letter-spacing:1px;color:#7fae94;margin:16px 0 4px;padding-left:8px;text-transform:uppercase}
+  .toc .foot{margin-top:26px;font-size:10px;opacity:.45;padding-left:8px}
+  /* 正文 */
+  main{flex:1;min-width:0;padding:40px 52px 90px;background:var(--surface)}
+  h1{font-size:28px;font-weight:800;letter-spacing:-.5px}
+  .sub{color:var(--ink-500);font-size:13px;margin-top:8px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 30px}
+  .tag{font-size:11px;padding:3px 10px;border-radius:10px;background:var(--green-50);color:var(--green-700);border:1px solid var(--green-100)}
+  h2{font-size:19px;font-weight:800;margin:44px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--green-100);letter-spacing:-.2px}
+  h3{font-size:15px;font-weight:700;margin:24px 0 8px;color:var(--green-800)}
+  p{margin:8px 0;color:var(--ink-700)}
+  ul,ol{margin:8px 0 8px 22px;color:var(--ink-700)}
+  li{margin:4px 0}
+  code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;color:var(--green-800)}
+  pre{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;
+      padding:14px 16px;line-height:1.7;color:var(--ink-700);overflow:auto;margin:12px 0;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px}
+  th{background:var(--surface-2,#fafcfb);text-align:left;font-weight:600;color:var(--ink-500);font-size:11.5px;
+     padding:8px 11px;border-bottom:1px solid var(--line)}
+  td{padding:8px 11px;border-bottom:1px solid var(--line-soft);color:var(--ink-700);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  table.grid{background:var(--surface)}
+  .note{border-left:3px solid var(--green-500);background:var(--green-50);padding:10px 14px;border-radius:0 8px 8px 0;
+        font-size:12.5px;color:var(--green-800);margin:14px 0}
+  .warnbox{border-left:3px solid var(--warn);background:#fdf8ee;padding:10px 14px;border-radius:0 8px 8px 0;font-size:12.5px;color:#7a5209;margin:14px 0}
+  .fig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px;margin:18px 0}
+  .fig .cap{font-size:11px;color:var(--ink-400);margin-top:8px;text-align:center}
+  figure{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:11px;color:var(--ink-400);padding:8px 12px;border-top:1px solid var(--line-soft);background:var(--surface)}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+  .kpi div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+  .kpi b{display:block;font-size:20px;color:var(--green-700);letter-spacing:-.5px}
+  .kpi span{font-size:11px;color:var(--ink-400)}
+  .steps{counter-reset:s;list-style:none;margin-left:0}
+  .steps li{counter-increment:s;position:relative;padding-left:30px;margin:10px 0}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;
+    background:var(--green-100);color:var(--green-800);font-size:11px;font-weight:700;display:grid;place-items:center}
+  @media print{
+    .toc{display:none}
+    body{background:#fff}
+    main{padding:0}
+    h2{page-break-after:avoid}
+    figure,table,.fig{page-break-inside:avoid}
+    @page{margin:16mm}
+  }
+  @media (max-width:900px){
+    .toc{display:none}
+    main{padding:24px 18px 60px}
+    .kpi{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="toc">
+    <div class="brand">
+      <div class="logo">工单</div>
+      <div><div class="t1">智能工单控制台</div><div class="t2">操作说明书 V3.1</div></div>
+    </div>
+    <div class="sec">开始</div>
+    <a href="#start">三分钟上手</a>
+    <a href="#roles">角色与职责</a>
+    <div class="sec">主流程</div>
+    <a href="#flow">整体业务流程图</a>
+    <a href="#steps">端到端每一步</a>
+    <div class="sec">智能体</div>
+    <a href="#agent1">分类起草与闸门</a>
+    <a href="#agent2">可控智能化（重点）</a>
+    <a href="#agent3">内置助手</a>
+    <div class="sec">支撑</div>
+    <a href="#kb">知识库</a>
+    <a href="#notify">通知规则</a>
+    <a href="#rbac">权限与角色</a>
+    <a href="#audit">审计与证据链</a>
+    <a href="#dash">看板口径</a>
+    <div class="sec">演练</div>
+    <a href="#run">完整跑一遍</a>
+    <a href="#faq">常见问题</a>
+    <a href="#limit">边界与限制</a>
+    <div class="foot">2026-12 · 内部使用</div>
+  </nav>
+
+  <main>
+    <h1>智能工单系统 · 操作说明书</h1>
+    <p class="sub">从报修到关闭的完整路径，以及智能体在哪些环节插手、怎么被管住、去哪儿查。</p>
+    <div class="meta">
+      <span class="tag">版本 V3.1</span>
+      <span class="tag">读者：报修人 / 客服 / 调度 / 工程师 / 质检 / 主管 / 管理员</span>
+      <span class="tag">2026-12</span>
+    </div>
+
+    <h2 id="start">0 · 三分钟上手</h2>
+    <div class="kpi">
+      <div><b>9</b><span>工单状态</span></div>
+      <div><b>11</b><span>内置角色</span></div>
+      <div><b>30</b><span>权限码</span></div>
+      <div><b>7</b><span>自动化节点</span></div>
+    </div>
+    <table class="grid">
+      <tr><th style="width:120px">访问地址</th><td><code>http://127.0.0.1:5173</code>（本地开发环境）</td></tr>
+      <tr><th>演示账号</th><td><code>admin</code> / <code>manager</code> / <code>dispatch1</code> / <code>engineer1</code> / <code>qc1</code> / <code>operator1</code> / <code>kbadmin</code></td></tr>
+      <tr><th>初始密码</th><td><code>Init@123456</code></td></tr>
+    </table>
+    <ol class="steps">
+      <li><b>operator1</b> 登录 → 新建工单 → 填故障现象、优先级、选择资产 → 保存</li>
+      <li>详情页点「提交复核」→ 状态变「复核中」</li>
+      <li><b>manager</b> 登录 → 审核闸门或详情页 → 「复核通过」→ 派单给工程师</li>
+      <li><b>engineer1</b> 登录 → 「接单」→ 填根本原因与处理方案 → 「完工」→「提交验收」</li>
+      <li><b>qc1</b> 登录 → 「验收通过」→ 状态「已关闭」，全链路审计可查</li>
+    </ol>
+
+    <h2 id="roles">1 · 角色与职责</h2>
+    <table>
+      <tr><th style="width:170px">角色（code）</th><th>主要职责</th><th style="width:300px">关键权限</th></tr>
+      <tr><td>操作工/报修人 <code>operator</code></td><td>报修、补充信息、现场验收</td><td><code>ticket:edit</code>、<code>flow:submit_review</code>、<code>flow:acceptance_*</code></td></tr>
+      <tr><td>客服/受理 <code>service_desk</code></td><td>统一入口、初判、首响</td><td><code>ticket:edit</code>、<code>ticket:reply</code>、<code>flow:review_*</code></td></tr>
+      <tr><td>班组长/调度 <code>dispatcher</code></td><td>复核、派单、负载均衡</td><td><code>ticket:assign</code>、<code>ticket:approve</code></td></tr>
+      <tr><td>维修工程师 <code>engineer</code></td><td>接单、诊断、记录根因/工时</td><td><code>flow:accept</code>、<code>flow:suspend</code>、<code>flow:resume</code>、<code>flow:complete</code></td></tr>
+      <tr><td>质检员 <code>qc</code></td><td>质量判定、复检验收</td><td><code>flow:acceptance_pass</code>、<code>flow:acceptance_reject</code>、<code>qc:approve</code></td></tr>
+      <tr><td>主管 <code>supervisor</code></td><td>例外审批、复盘、全流程协调</td><td>全部 <code>flow:*</code> + <code>ticket:approve</code></td></tr>
+      <tr><td>知识库管理员 <code>kb_admin</code></td><td>文档入库、审核、检索治理</td><td><code>knowledge:*</code></td></tr>
+      <tr><td>生产经理 <code>plant_manager</code></td><td>越权处理、停线决策</td><td><code>flow:admin_override</code></td></tr>
+      <tr><td>系统管理员 <code>sys_admin</code></td><td>角色权限、通知规则、审计导出</td><td>19 项，含 <code>user:manage</code>、<code>config:edit</code></td></tr>
+      <tr><td>财务 <code>finance</code></td><td>涉费审批</td><td><code>finance:approve</code>、<code>ticket:export</code></td></tr>
+      <tr><td>外包工程师 <code>vendor</code></td><td>任务期内最小授权</td><td><code>ticket:view</code> + <code>ticket:edit</code></td></tr>
+    </table>
+
+    <h2 id="flow">2 · 整体业务流程图</h2>
+
+    <div class="fig">
+      <svg viewBox="0 0 880 610" width="100%" role="img" aria-label="整体业务流程图">
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#8aa79a"/>
+          </marker>
+          <marker id="arw" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#d98a13"/>
+          </marker>
+          <marker id="ard" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#b6c4bc"/>
+          </marker>
+        </defs>
+
+        <!-- 主干节点 -->
+        <g font-family="Microsoft YaHei, sans-serif">
+          <!-- 已创建 -->
+          <rect x="90" y="26" width="240" height="56" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="210" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">已创建 raised</text>
+          <text x="210" y="68" text-anchor="middle" font-size="11" fill="#5b7166">关联资产/客户，写故障现象</text>
+
+          <!-- 待审核 -->
+          <rect x="90" y="118" width="240" height="56" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="210" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">待审核 reviewing</text>
+          <text x="210" y="160" text-anchor="middle" font-size="11" fill="#5b7166">主管复核分类与真实性</text>
+
+          <!-- 已派单 -->
+          <rect x="90" y="210" width="240" height="56" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="210" y="232" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">已派单 assigned</text>
+          <text x="210" y="252" text-anchor="middle" font-size="11" fill="#5b7166">技能 / 负载 / 就近 / SLA 加权</text>
+
+          <!-- 处理中 -->
+          <rect x="90" y="302" width="240" height="56" rx="9" fill="#eefbf3" stroke="#4bbd88"/>
+          <text x="210" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">处理中 in_progress</text>
+          <text x="210" y="344" text-anchor="middle" font-size="11" fill="#5b7166">现场诊断，记根因与工时</text>
+
+          <!-- 已完工 -->
+          <rect x="90" y="394" width="240" height="56" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="210" y="416" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">已完工 completed</text>
+          <text x="210" y="436" text-anchor="middle" font-size="11" fill="#5b7166">必须填处理方案</text>
+
+          <!-- 待验收 -->
+          <rect x="90" y="470" width="240" height="56" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="210" y="492" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115735">待验收 pending_review</text>
+          <text x="210" y="512" text-anchor="middle" font-size="11" fill="#5b7166">报修人 / 质检复检</text>
+
+          <!-- 已关闭 -->
+          <rect x="90" y="548" width="240" height="52" rx="9" fill="#eefbf3" stroke="#1f8a55" stroke-width="1.6"/>
+          <text x="210" y="570" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0c4229">已关闭 closed</text>
+          <text x="210" y="589" text-anchor="middle" font-size="10.5" fill="#176e44">根因 + 方案必填，进入统计</text>
+
+          <!-- 主干箭头 -->
+          <g stroke="#8aa79a" stroke-width="1.4" fill="none">
+            <path d="M210,82 L210,114" marker-end="url(#ar)"/>
+            <path d="M210,174 L210,206" marker-end="url(#ar)"/>
+            <path d="M210,266 L210,298" marker-end="url(#ar)"/>
+            <path d="M210,358 L210,390" marker-end="url(#ar)"/>
+            <path d="M210,450 L210,466" marker-end="url(#ar)"/>
+            <path d="M210,526 L210,544" marker-end="url(#ar)"/>
+          </g>
+
+          <!-- 步号 -->
+          <g font-size="10" font-weight="700" fill="#1f8a55">
+            <circle cx="72" cy="54" r="10" fill="#d8f3e3"/><text x="72" y="58" text-anchor="middle">1</text>
+            <circle cx="72" cy="146" r="10" fill="#d8f3e3"/><text x="72" y="150" text-anchor="middle">2</text>
+            <circle cx="72" cy="238" r="10" fill="#d8f3e3"/><text x="72" y="242" text-anchor="middle">3</text>
+            <circle cx="72" cy="330" r="10" fill="#d8f3e3"/><text x="72" y="334" text-anchor="middle">4</text>
+            <circle cx="72" cy="422" r="10" fill="#d8f3e3"/><text x="72" y="426" text-anchor="middle">5</text>
+            <circle cx="72" cy="498" r="10" fill="#d8f3e3"/><text x="72" y="502" text-anchor="middle">6</text>
+            <circle cx="72" cy="574" r="10" fill="#d8f3e3"/><text x="72" y="578" text-anchor="middle">7</text>
+          </g>
+
+          <!-- 挂起分支 -->
+          <rect x="430" y="292" width="190" height="76" rx="9" fill="#fdf8ee" stroke="#f0d9ae"/>
+          <text x="525" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#7a5209">挂起 awaiting</text>
+          <text x="525" y="335" text-anchor="middle" font-size="10.5" fill="#8a5a0b">必须填原因，SLA 暂停</text>
+          <text x="525" y="352" text-anchor="middle" font-size="10.5" fill="#8a5a0b">等备件 / 等窗口 / 等客户</text>
+          <path d="M330,330 L424,330" stroke="#d98a13" stroke-width="1.4" fill="none" marker-end="url(#arw)"/>
+          <path d="M430,348 C370,348 370,330 334,330" stroke="#d98a13" stroke-width="1.2" fill="none"
+                stroke-dasharray="4 3" marker-end="url(#arw)"/>
+          <text x="378" y="322" text-anchor="middle" font-size="10" fill="#8a5a0b">阻塞</text>
+          <text x="372" y="366" text-anchor="middle" font-size="10" fill="#8a5a0b">恢复</text>
+
+          <!-- 重开分支 -->
+          <rect x="430" y="532" width="200" height="72" rx="9" fill="#f4f6f5" stroke="#cfd9d3"/>
+          <text x="530" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2c4437">重开 reopened</text>
+          <text x="530" y="572" text-anchor="middle" font-size="10.5" fill="#5b7166">引用原单号 → 生成关联新单</text>
+          <text x="530" y="590" text-anchor="middle" font-size="10.5" fill="#5b7166">原单保持关闭，统计不失真</text>
+          <path d="M330,570 L424,570" stroke="#b6c4bc" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#ard)"/>
+
+          <!-- 右侧守卫说明 -->
+          <g font-size="11" fill="#5b7166">
+            <text x="650" y="46" font-weight="700" fill="#176e44">守卫：故障现象非空 + 已关联资产/客户</text>
+            <text x="650" y="64">不满足则 422，补齐后再提交</text>
+            <text x="650" y="138" font-weight="700" fill="#176e44">复核可退回补充</text>
+            <text x="650" y="156">退回后回到「已创建」</text>
+            <text x="650" y="230" font-weight="700" fill="#176e44">AI 可建议人选，人批准才落库</text>
+            <text x="650" y="248">派单只改责任人，不改业务状态</text>
+            <text x="650" y="322" font-weight="700" fill="#176e44">首响时间在此时写入</text>
+            <text x="650" y="340">用于首响达标率统计</text>
+            <text x="650" y="414" font-weight="700" fill="#176e44">守卫：处理方案必填</text>
+            <text x="650" y="432">缺方案无法完工</text>
+            <text x="650" y="490" font-weight="700" fill="#176e44">复检不通过 → 退回处理中</text>
+            <text x="650" y="508">并通知责任人返工</text>
+            <text x="650" y="562" font-weight="700" fill="#176e44">守卫：根因 + 方案都必须有</text>
+            <text x="650" y="580">否则不能关闭</text>
+          </g>
+        </g>
+      </svg>
+      <div class="cap">图 1　工单主流程与三处硬守卫（左侧数字对应第 3 章步骤编号）</div>
+    </div>
+
+    <div class="note">
+      <b>三条纪律：</b>没有「故障现象 + 资产/客户」不能提交复核（防止自由文本进系统）；没有「挂起原因」不能挂起（防止把等备件算成无人处理）；没有「根因 + 方案」不能关闭（防止闭环信息缺失、无法复盘）。
+    </div>
+
+    <h2 id="steps">3 · 端到端每一步（谁做、系统做什么）</h2>
+
+    <h3>3.1 建单</h3>
+    <table>
+      <tr><th style="width:110px">入口</th><td>左侧「新建工单」；工单列表右上「新建」</td></tr>
+      <tr><th>必填</th><td>工单类型、故障现象、优先级、资产或客户（从台账选，不支持手填）</td></tr>
+      <tr><th>系统动作</th><td>生成工单号（<code>GD</code> + 月日时分秒 + 同秒序号）、状态 <code>raised</code>、写 <code>ticket.create</code> 审计、按通知规则投递事件</td></tr>
+      <tr><th>页面证据</th><td>工单列表出现新行；详情页时间线第一条为「工单创建」</td></tr>
+    </table>
+
+    <h3>3.2 提交复核</h3>
+    <p>详情页点「提交复核」。系统校验「故障现象非空 + 已关联资产/客户」，通过后 <code>raised → reviewing</code>，写 <code>ticket.transition</code> 审计（含 from/to/守卫说明）。</p>
+    <p>被拒时的提示是明确的：<code>422 提交复核前必须关联资产或客户（禁止自由文本）</code>。</p>
+
+    <h3>3.3 主管复核</h3>
+    <p>在审核闸门页或详情页「下一步可执行」操作。通过则进入「已派单」，退回则回到「已创建」。权限：<code>flow:review_pass</code> / <code>flow:review_reject</code>。</p>
+
+    <h3>3.4 派单</h3>
+    <p>两种方式：人工直接选人；或由可控智能化给出带打分的建议、人批准后落库。系统写 <code>tickets.assignee_id</code> 与 <code>ticket.assign</code> 审计（记录 from/to/理由）。</p>
+
+    <h3>3.5 接单与处理</h3>
+    <p>工程师「接单」后进入处理中，首次响应时间自动写入 <code>first_response_at</code>，用于首响达标率。处理中可补充记录、申请挂起。</p>
+
+    <h3>3.6 挂起与恢复</h3>
+    <p>先填「挂起原因」再挂起，缺原因会被拦（422）。挂起期间 SLA 计时暂停。条件解除后「恢复处理」回到处理中；挂起超时由 SLA 扫描提醒恢复。</p>
+
+    <h3>3.7 完工</h3>
+    <p>必须填处理方案（做了什么、换了什么件、试机结果），建议填根本原因、停机时长、工时。完工后由调度「提交验收」。</p>
+
+    <h3>3.8 验收与关闭</h3>
+    <p>质检员或报修人验收。通过则 <code>pending_review → closed</code> 并写 <code>closed_at</code>；不通过退回处理中，并触发 <code>qc.rework</code> 通知责任人。关闭前强制校验根因 + 方案。</p>
+
+    <h3>3.9 重开</h3>
+    <p>关闭后同一问题再出现：用「关联新单引用原单」生成新单并写 <code>parent_ticket_id</code>，原单保持关闭。这样统计不会被反复改写，历史证据也保住了。</p>
+
+    <h2 id="agent1">4 · 智能体（一）：分类 + 起草 + 人工闸门</h2>
+
+    <div class="fig">
+      <svg viewBox="0 0 880 210" width="100%" role="img" aria-label="起草与闸门流程">
+        <defs>
+          <marker id="ar2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#8aa79a"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, sans-serif">
+          <rect x="14" y="66" width="132" height="62" rx="9" fill="#eefbf3" stroke="#4bbd88"/>
+          <text x="80" y="90" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115735">点击生成</text>
+          <text x="80" y="108" text-anchor="middle" font-size="10.5" fill="#5b7166">AI 生成草稿</text>
+
+          <rect x="176" y="58" width="150" height="78" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="251" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115735">分类</text>
+          <text x="251" y="98" text-anchor="middle" font-size="10.5" fill="#5b7166">规则 → 向量 → LLM</text>
+          <text x="251" y="116" text-anchor="middle" font-size="10.5" fill="#5b7166">输出置信度与证据</text>
+
+          <rect x="356" y="58" width="150" height="78" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="431" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115735">起草</text>
+          <text x="431" y="98" text-anchor="middle" font-size="10.5" fill="#5b7166">检索 SOP 片段</text>
+          <text x="431" y="116" text-anchor="middle" font-size="10.5" fill="#5b7166">按证据生成方案</text>
+
+          <rect x="536" y="58" width="150" height="78" rx="9" fill="#fdf8ee" stroke="#f0d9ae"/>
+          <text x="611" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7a5209">人工闸门</text>
+          <text x="611" y="98" text-anchor="middle" font-size="10.5" fill="#8a5a0b">中断等待确认</text>
+          <text x="611" y="116" text-anchor="middle" font-size="10.5" fill="#8a5a0b">暂停不占进程</text>
+
+          <rect x="716" y="26" width="150" height="54" rx="9" fill="#fff" stroke="#b4e7cb"/>
+          <text x="791" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#115735">批准 / 编辑后批准</text>
+          <text x="791" y="66" text-anchor="middle" font-size="10.5" fill="#5b7166">可发布对客回复</text>
+
+          <rect x="716" y="116" width="150" height="54" rx="9" fill="#f4f6f5" stroke="#cfd9d3"/>
+          <text x="791" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#2c4437">驳回</text>
+          <text x="791" y="156" text-anchor="middle" font-size="10.5" fill="#5b7166">不执行任何动作</text>
+
+          <g stroke="#8aa79a" stroke-width="1.4" fill="none">
+            <path d="M146,97 L172,97" marker-end="url(#ar2)"/>
+            <path d="M326,97 L352,97" marker-end="url(#ar2)"/>
+            <path d="M506,97 L532,97" marker-end="url(#ar2)"/>
+            <path d="M686,84 C700,84 700,56 712,56" marker-end="url(#ar2)"/>
+            <path d="M686,110 C700,110 700,140 712,140" marker-end="url(#ar2)"/>
+          </g>
+        </g>
+      </svg>
+      <div class="cap">图 2　起草与人工闸门：AI 只出建议，写库与对外发送必须有人确认</div>
+    </div>
+
+    <ul>
+      <li><b>AI 不直接对客发送</b>：批准后还要单独点「发送给客户」，且发布接口会校验人工决策是否为 approve/edit。</li>
+      <li><b>草稿与人工结论分离</b>：AI 结果只写 <code>ai_*</code> 字段，业务字段由人决定，便于后续评测。</li>
+      <li><b>驳回无副作用</b>：不写备注、不改状态、不发送。</li>
+      <li><b>重复点击安全</b>：发布带幂等键 <code>sha256(tenant|ticket_no|decision|content)</code>，重复点击返回「幂等重放」。</li>
+    </ul>
+
+    <figure>
+      <img src="shots/04-review.png" alt="审核闸门页" />
+      <figcaption>审核闸门页：顶部自动列出等待人工确认的工单，点「处理」进入草稿核对</figcaption>
+    </figure>
+
+    <h2 id="agent2">5 · 智能体（二）：可控智能化（重点）</h2>
+
+    <h3>5.1 怎么用</h3>
+    <ol class="steps">
+      <li>左侧「智能中心 → 可控智能化」</li>
+      <li>输入工单号（如 <code>GD1201174017</code>），可选填「覆盖文本」</li>
+      <li>点「运行」，等 10–20 秒（要调模型）</li>
+      <li>看「执行链路」：7 个节点，橙色表示停在人工闸门</li>
+      <li>填审批备注 →「批准并续跑」或「拒绝」</li>
+      <li>下滚看「执行追溯」：时间线、工具明细、派单打分</li>
+    </ol>
+
+    <figure>
+      <img src="shots/03-automation.png" alt="可控智能化页" />
+      <figcaption>可控智能化页：上方执行链路（7 节点），下方执行追溯（时间线 + 工具明细 + 派单打分）</figcaption>
+    </figure>
+
+    <h3>5.2 点「运行」背后的完整逻辑</h3>
+    <div class="fig">
+      <svg viewBox="0 0 880 430" width="100%" role="img" aria-label="可控智能化执行时序">
+        <defs>
+          <marker id="ar3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#8aa79a"/>
+          </marker>
+          <marker id="ar4" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
+            <path d="M0,0 L9,4.5 L0,9 z" fill="#d98a13"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, sans-serif">
+          <!-- 左侧泳道标签 -->
+          <g font-size="11" font-weight="700" fill="#84978c">
+            <text x="8" y="28">页面</text>
+            <text x="8" y="118">接口层</text>
+            <text x="8" y="208">状态图</text>
+            <text x="8" y="298">数据库</text>
+            <text x="8" y="388">模型</text>
+          </g>
+          <g stroke="#eef3f0" stroke-width="1">
+            <line x1="0" y1="40" x2="880" y2="40"/>
+            <line x1="0" y1="130" x2="880" y2="130"/>
+            <line x1="0" y1="220" x2="880" y2="220"/>
+            <line x1="0" y1="310" x2="880" y2="310"/>
+          </g>
+
+          <!-- 阶段一：运行到闸门 -->
+          <text x="120" y="66" font-size="11.5" font-weight="700" fill="#176e44">① 运行（10–20 秒）</text>
+          <rect x="118" y="76" width="196" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="216" y="96" text-anchor="middle" font-size="11" fill="#2c4437">输入工单号 → 点运行</text>
+          <text x="216" y="112" text-anchor="middle" font-size="10" fill="#84978c">POST /api/automation/run</text>
+
+          <rect x="344" y="76" width="206" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="447" y="96" text-anchor="middle" font-size="11" fill="#2c4437">校验权限 → 清旧检查点</text>
+          <text x="447" y="112" text-anchor="middle" font-size="10" fill="#84978c">thread_id = 工单号</text>
+
+          <rect x="580" y="76" width="272" height="46" rx="7" fill="#eefbf3" stroke="#4bbd88"/>
+          <text x="716" y="96" text-anchor="middle" font-size="11" fill="#115735">分类 → 起草 → 停在人工闸门</text>
+          <text x="716" y="112" text-anchor="middle" font-size="10" fill="#176e44">返回 waiting=true, next=[gate]</text>
+
+          <!-- 阶段二：批准续跑 -->
+          <text x="120" y="166" font-size="11.5" font-weight="700" fill="#176e44">② 批准并续跑（0.2 秒级）</text>
+          <rect x="118" y="176" width="196" height="46" rx="7" fill="#fdf8ee" stroke="#f0d9ae"/>
+          <text x="216" y="196" text-anchor="middle" font-size="11" fill="#7a5209">填备注 → 批准</text>
+          <text x="216" y="212" text-anchor="middle" font-size="10" fill="#8a5a0b">POST /resume</text>
+
+          <rect x="344" y="176" width="206" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="447" y="196" text-anchor="middle" font-size="11" fill="#2c4437">先落人工决策，再续跑</text>
+          <text x="447" y="212" text-anchor="middle" font-size="10" fill="#84978c">审计时间顺序与动作一致</text>
+
+          <rect x="580" y="176" width="132" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="646" y="196" text-anchor="middle" font-size="11" fill="#2c4437">生成工具计划</text>
+          <text x="646" y="212" text-anchor="middle" font-size="10" fill="#84978c">按权限与风险筛</text>
+
+          <rect x="726" y="176" width="126" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="789" y="196" text-anchor="middle" font-size="11" fill="#2c4437">逐工具执行</text>
+          <text x="789" y="212" text-anchor="middle" font-size="10" fill="#84978c">幂等 + 失败分流</text>
+
+          <!-- 阶段三：收尾 -->
+          <text x="120" y="256" font-size="11.5" font-weight="700" fill="#176e44">③ 复核收尾</text>
+          <rect x="118" y="266" width="196" height="46" rx="7" fill="#fff" stroke="#b4e7cb"/>
+          <text x="216" y="286" text-anchor="middle" font-size="11" fill="#2c4437">汇总成功/跳过/失败</text>
+          <text x="216" y="302" text-anchor="middle" font-size="10" fill="#84978c">写结论与降级标记</text>
+
+          <rect x="344" y="266" width="512" height="46" rx="7" fill="#eefbf3" stroke="#1f8a55" stroke-width="1.4"/>
+          <text x="600" y="286" text-anchor="middle" font-size="11" fill="#0c4229">回写 ai_* 与 stage → 返回工具结果、派单打分</text>
+          <text x="600" y="302" text-anchor="middle" font-size="10" fill="#176e44">页面随即加载「执行追溯」，一切可查</text>
+
+          <!-- 留痕 -->
+          <text x="120" y="346" font-size="11.5" font-weight="700" fill="#176e44">④ 全程留痕</text>
+          <rect x="118" y="356" width="240" height="46" rx="7" fill="#f4f6f5" stroke="#cfd9d3"/>
+          <text x="238" y="376" text-anchor="middle" font-size="11" fill="#2c4437">tool_executions</text>
+          <text x="238" y="392" text-anchor="middle" font-size="10" fill="#5b7166">参数 / 结果 / 重试 / 幂等键</text>
+          <rect x="378" y="356" width="240" height="46" rx="7" fill="#f4f6f5" stroke="#cfd9d3"/>
+          <text x="498" y="376" text-anchor="middle" font-size="11" fill="#2c4437">audit_events（只增不改）</text>
+          <text x="498" y="392" text-anchor="middle" font-size="10" fill="#5b7166">run / plan / 决策 / 工具 / 复核</text>
+          <rect x="638" y="356" width="214" height="46" rx="7" fill="#f4f6f5" stroke="#cfd9d3"/>
+          <text x="745" y="376" text-anchor="middle" font-size="11" fill="#2c4437">checkpoints</text>
+          <text x="745" y="392" text-anchor="middle" font-size="10" fill="#5b7166">状态快照，可回放</text>
+
+          <!-- 箭头 -->
+          <g stroke="#8aa79a" stroke-width="1.3" fill="none">
+            <path d="M314,99 L340,99" marker-end="url(#ar3)"/>
+            <path d="M550,99 L576,99" marker-end="url(#ar3)"/>
+            <path d="M314,199 L340,199" marker-end="url(#ar3)"/>
+            <path d="M550,199 L576,199" marker-end="url(#ar3)"/>
+            <path d="M712,199 L722,199" marker-end="url(#ar3)"/>
+            <path d="M314,289 L340,289" marker-end="url(#ar3)"/>
+            <path d="M789,222 C789,250 700,258 600,262" stroke-dasharray="4 3" marker-end="url(#ar3)"/>
+            <path d="M326,124 L326,170" stroke-dasharray="4 3" marker-end="url(#ar4)"/>
+          </g>
+          <text x="338" y="152" font-size="10" fill="#8a5a0b">人工确认后继续</text>
+        </g>
+      </svg>
+      <div class="cap">图 3　点「运行」到「续跑完成」的完整链路（① 运行 ② 批准续跑 ③ 收尾 ④ 留痕）</div>
+    </div>
+
+    <p>一句话概括：<b>模型只负责「理解 + 建议」，能不能做、做几次、留什么痕，全由确定性代码决定。</b></p>
+
+    <h3>5.3 七个节点分别做什么</h3>
+    <table>
+      <tr><th style="width:130px">节点</th><th>作用</th><th style="width:210px">产出</th><th style="width:190px">失败会怎样</th></tr>
+      <tr><td>chief 主管</td><td>按 stage 显式路由，不猜下一步</td><td>下一跳</td><td>路由异常直接收尾</td></tr>
+      <tr><td>classifier 分类</td><td>受控词表 + 规则 + 向量 + LLM 多层判定</td><td><code>category</code>、<code>confidence</code>、<code>evidence</code></td><td>模型不可用 → 规则兜底并标记降级</td></tr>
+      <tr><td>drafter 起草</td><td>检索知识库，按证据生成方案</td><td><code>draft</code>、<code>decision</code></td><td>无证据 → 明确「无依据」，不编造</td></tr>
+      <tr><td>gate 闸门</td><td>工具执行前中断，等人确认</td><td><code>human_decision</code>、<code>human_note</code></td><td>超时阈值可配（默认 120 分钟）</td></tr>
+      <tr><td>planner 规划</td><td>按权限与风险筛工具，计算派单人</td><td><code>tool_plan</code>、<code>dispatch_explanation</code></td><td>无权限/分档不允许 → 只计划只读工具</td></tr>
+      <tr><td>tool 执行</td><td>权限 → schema → 幂等 → 执行</td><td><code>tool_results</code>、<code>failure_kind</code></td><td>重试 / 转人工 / 降级，并显式记录</td></tr>
+      <tr><td>verify 复核</td><td>汇总成功/跳过/失败，形成结论</td><td><code>result</code></td><td>有失败在结论里标注，不伪装成功</td></tr>
+    </table>
+
+    <h3>5.4 工具怎么被管住</h3>
+    <table>
+      <tr><th style="width:90px">风险级</th><th>工具</th><th>处理方式</th></tr>
+      <tr><td>低</td><td><code>ticket.read</code>、<code>user.read</code>、<code>kb.search</code></td><td>可直接执行</td></tr>
+      <tr><td>中</td><td><code>ticket.add_comment</code>（内部备注，草稿态）、<code>ticket.assign</code>（只改责任人）</td><td>闸门批准后执行，全程留审计</td></tr>
+      <tr><td>高</td><td>改配置、批量改状态</td><td>需审批 + 二次确认</td></tr>
+      <tr><td>禁止</td><td>设备控制指令</td><td>工具清单里直接禁用</td></tr>
+    </table>
+    <div class="warnbox">
+      <b>四道校验，缺一不可：</b>注册校验（未注册/禁用直接拒）→ 权限校验（工具层判，与提示词无关）→ 参数校验（按 schema，非法不执行）→ 幂等校验（thread+node+tool+args 命中即跳过）。
+    </div>
+
+    <h3>5.5 运行过程在哪看（三层留痕）</h3>
+    <table>
+      <tr><th style="width:100px">层级</th><th style="width:290px">位置</th><th>能看到什么</th></tr>
+      <tr><td>页面</td><td>可控智能化 → 执行追溯</td><td>链路节点状态、逐条时间线、工具明细（状态/重试/幂等键/结果）、派单打分表、原始状态</td></tr>
+      <tr><td>页面</td><td>工单详情 → 智能化追溯</td><td>同一工单的智能体执行过程与审计</td></tr>
+      <tr><td>接口</td><td><code>GET /api/automation/{工单号}/trace</code></td><td><code>state</code> + <code>tool_executions</code> + <code>audit_events</code> + <code>timeline</code></td></tr>
+      <tr><td>数据库</td><td><code>tool_executions</code></td><td>每次工具调用：参数、结果、错误、重试次数、幂等键、耗时</td></tr>
+      <tr><td>数据库</td><td><code>audit_events</code></td><td><code>agent.run.b4</code> / <code>agent.plan</code> / <code>agent.human_decision.b4</code> / <code>tool.*</code> / <code>agent.verify</code>，只增不改</td></tr>
+      <tr><td>数据库</td><td><code>checkpoints</code> 系列</td><td>每个超级步骤的状态快照，可回放、可比对</td></tr>
+    </table>
+    <div class="note">所以「是否有地方可以看到」的答案是：<b>有，而且三层都留痕</b>。页面看到人话版时间线，接口给结构化数据，数据库存原始证据。</div>
+
+    <h3>5.6 真实一次运行长什么样</h3>
+    <p>工单 <code>GD1201174017</code>（4 号注塑机合模机构异响，P2）：</p>
+<pre>1. 17:40:22  触发可控智能化     分类 equipment｜置信度 0.80｜分档 cross_check｜暂停于 gate
+2. 17:40:23  人工闸门决策       决策 approve｜备注 同意派单，先停机挂牌
+3. 17:40:23  生成工具计划       计划工具：ticket.read、ticket.assign
+4. 17:40:23  执行工具 ticket.read      succeeded｜重试 0｜幂等键 33df6c9f…
+5. 17:40:23  执行工具 ticket.assign    succeeded｜重试 0｜幂等键 a6b10f39…
+6. 17:40:23  工具副作用：派单落库      写 tickets.assignee_id + 审计
+7. 17:40:23  复核与收尾         成功 2 / 跳过 0 / 失败 0｜失败类型 无</pre>
+    <p>派单打分（可解释、可复核）：</p>
+    <table>
+      <tr><th>候选</th><th style="width:150px">技能命中</th><th style="width:110px">当前负载</th><th style="width:90px">得分</th></tr>
+      <tr><td>维修工程师</td><td>equipment（熟练度 5）</td><td>0</td><td><b>0.85</b></td></tr>
+      <tr><td>维修主管</td><td>equipment（熟练度 3）</td><td>1</td><td>0.565</td></tr>
+    </table>
+    <p class="sub" style="margin-top:-6px">权重：技能 0.4 / 负载 0.25 / 就近 0.15 / 紧急 0.2</p>
+
+    <h3>5.7 常见疑问</h3>
+    <table>
+      <tr><th style="width:220px">现象</th><th style="width:300px">原因</th><th>怎么办</th></tr>
+      <tr><td>运行后一直「等待人工」</td><td>闸门在工具执行前中断，这是设计</td><td>去审核闸门页批准/编辑/驳回</td></tr>
+      <tr><td>「计划工具」为空</td><td>还在闸门前，尚未规划</td><td>批准后即可看到</td></tr>
+      <tr><td>工具被拒（denied）</td><td>账号缺该工具权限或工具禁止自动调用</td><td>换有权限账号，或在角色与权限授权</td></tr>
+      <tr><td>派给主管而不是工程师</td><td>技能表缺该品类标签，或候选人负载更高</td><td>补技能标签，或直接人工派单</td></tr>
+      <tr><td>重复运行会重复派单吗</td><td>不会，幂等键命中直接跳过</td><td>需要重跑请先回滚派单</td></tr>
+      <tr><td>想撤销 AI 派单</td><td>回滚按工单号恢复到上次派单前责任人</td><td>可控智能化页右下「回滚派单」</td></tr>
+    </table>
+
+    <h2 id="agent3">6 · 智能体（三）：内置助手（悬浮入口）</h2>
+    <p>右下角圆形按钮（打开后变收起按钮），也可用 <code>?assistant=1</code> 直接唤起。</p>
+    <figure>
+      <img src="shots/08-assistant.png" alt="内置助手" />
+      <figcaption>内置助手：可问流程、权限、指标、工单状态与 SOP；每条回答带工具与依据</figcaption>
+    </figure>
+    <table>
+      <tr><th style="width:130px">能力</th><th>说明</th></tr>
+      <tr><td>能做</td><td>查工单状态、查看板指标、问流程规则、问权限、检索 SOP</td></tr>
+      <tr><td>不能做</td><td>任何写操作（改状态、派单、发送）都不做，避免一句话改库</td></tr>
+      <tr><td>依据</td><td>每条回答带工具名（如 <code>ticket.read</code>）与可点击跳转的页面/工单</td></tr>
+      <tr><td>越权</td><td>无 <code>knowledge:view</code> 时直接说明并给授权入口，不假装检索</td></tr>
+      <tr><td>留痕</td><td>每次提问写 <code>assistant.ask</code> 审计</td></tr>
+    </table>
+
+    <h2 id="kb">7 · 知识库</h2>
+    <figure>
+      <img src="shots/06-knowledge.png" alt="知识库" />
+      <figcaption>文档清单：版本、分块数、被检索次数、更新时间一目了然</figcaption>
+    </figure>
+    <table>
+      <tr><th style="width:110px">页签</th><th>用途</th></tr>
+      <tr><td>文档清单</td><td>看已入库文档的版本、分块数、检索热度；按文档号/标题搜索</td></tr>
+      <tr><td>知识检索</td><td>输入问题 → 召回片段 + 相似度；低于阈值判「无依据」，明确拒答</td></tr>
+      <tr><td>文档入库</td><td>清洗 → 脱敏 → 分块 → 向量化；同名重灌走版本覆盖</td></tr>
+    </table>
+    <ul>
+      <li><code>confidential</code> 级别强制脱敏（手机号/证件号/邮箱）</li>
+      <li>分块数为 0 或版本落后的文档不会命中，需重新入库</li>
+      <li>检索记录命中与阈值，可回溯「这次回答依据了哪一段」</li>
+    </ul>
+
+    <h2 id="notify">8 · 通知规则（什么问题通知谁）</h2>
+    <p>入口：系统管理 → 通知规则。一条规则 = 事件类型 + 条件 + 收件人 + 模板 + 优先级。</p>
+    <table>
+      <tr><th style="width:190px">事件</th><th style="width:200px">触发时机</th><th>默认收件人</th></tr>
+      <tr><td><code>sla.escalated</code></td><td>SLA 扫描发现超时</td><td>主管（L1）→ 主管 + 生产经理（L2）</td></tr>
+      <tr><td><code>approval.pending</code></td><td>流转需要审批（如重开）</td><td>主管 + 调度</td></tr>
+      <tr><td><code>qc.rework</code></td><td>质检不通过需返工</td><td>当前责任人</td></tr>
+      <tr><td><code>ticket.reopened</code></td><td>工单重开</td><td>当前责任人</td></tr>
+      <tr><td><code>ticket.reply.published</code></td><td>对客回复发布</td><td>报修人</td></tr>
+    </table>
+    <ul>
+      <li>收件人支持：按角色（动态解析活跃用户）、指定用户、动态（当前责任人/报修人）</li>
+      <li>优先级数值小者先生效；<code>stop_on_match=true</code> 命中后不再往下匹配（做分级互斥）</li>
+      <li>改完先「预览」验证收件人，避免上线才发现通知不到人</li>
+    </ul>
+
+    <h2 id="rbac">9 · 权限与角色</h2>
+    <figure>
+      <img src="shots/07-roles.png" alt="角色与权限" />
+      <figcaption>角色与权限：可自定义新增角色，按资源分组勾选权限码</figcaption>
+    </figure>
+    <ul>
+      <li><b>角色可新增</b>：填 code（英文唯一）、名称，勾权限即可</li>
+      <li><b>权限分两组</b>：业务权限（<code>ticket:*</code>、<code>knowledge:*</code>、<code>qc:*</code>、<code>audit:*</code>…）与流程权限（<code>flow:*</code>，13 个）</li>
+      <li><b>流转判定</b>：<code>all</code> 全满足即放行；否则 <code>any</code> 任一满足也放行（二选一审批、管理员越权）</li>
+      <li><b>越权通道</b>：<code>flow:admin_override</code>，慎用，全部留痕</li>
+      <li><b>脱敏</b>：默认全脱敏，按字段策略白名单放行</li>
+    </ul>
+    <div class="note">改完权限需要用户重新登录才生效（权限写在登录凭证里）。</div>
+
+    <h2 id="audit">10 · 审计与证据链</h2>
+    <table>
+      <tr><th style="width:170px">位置</th><th>内容</th></tr>
+      <tr><td>工单详情 → 审计</td><td>这张单的所有动作：谁、何时、from→to、理由、失败原因、降级标记</td></tr>
+      <tr><td>审计中心</td><td>全域事件，可按动作/操作人/时间筛选</td></tr>
+      <tr><td><code>audit_events</code> 表</td><td>只允许 INSERT（库级规则禁 UPDATE/DELETE），构成防篡改证据链</td></tr>
+    </table>
+    <p class="sub">关键动作码：<code>ticket.create</code>、<code>ticket.transition</code>、<code>ticket.patch</code>、<code>ticket.assign</code>、<code>agent.run.b4</code>、<code>agent.plan</code>、<code>agent.human_decision.b4</code>、<code>tool.execution</code>、<code>agent.verify</code>、<code>ticket.reply.published</code>、<code>notification.dispatched</code>、<code>assistant.ask</code>、<code>sla.escalated</code>。<br><span style="color:#5b7166">注：<code>agent.run.b4</code> 与 <code>agent.human_decision.b4</code> 的动作码沿用历史字面值（库中已有记录、待审队列靠它区分图）；页面上统一显示为「可控智能化」。</span></p>
+
+    <h2 id="dash">11 · 看板指标口径</h2>
+    <figure>
+      <img src="shots/05-dashboard.png" alt="数据看板" />
+      <figcaption>数据看板：服务时效、智能化水平、质量与成本</figcaption>
+    </figure>
+    <table>
+      <tr><th style="width:170px">指标</th><th>算法</th><th style="width:130px">达标线</th></tr>
+      <tr><td>首响达标率</td><td>首次响应 ≤ SLA 的工单 / 有响应工单（自然分钟近似）</td><td>≥ 95%</td></tr>
+      <tr><td>闭环成功率</td><td>按期正确关闭 / 总量</td><td>≥ 90%</td></tr>
+      <tr><td>人工接管率</td><td>转人工工单 / 总量</td><td>10%–30%（为 0 说明闸门失效）</td></tr>
+      <tr><td>平均修复时长 MTTR</td><td>已关闭工单 平均(闭单时间 − 建单时间)</td><td>逐季下降</td></tr>
+      <tr><td>工具成功率</td><td>工具执行成功 / 总数</td><td>越高越好</td></tr>
+      <tr><td>幂等重放率</td><td>重放次数 / 总数</td><td>高说明重复触发多</td></tr>
+      <tr><td>单均 Token</td><td>总 token / 涉及工单数</td><td>成本基线</td></tr>
+    </table>
+
+    <h2 id="run">12 · 完整跑一遍（演练清单）</h2>
+
+    <h3>12.1 纯人工闭环</h3>
+    <table>
+      <tr><th style="width:40px">#</th><th style="width:100px">角色</th><th>操作</th><th style="width:220px">预期</th></tr>
+      <tr><td>1</td><td>operator1</td><td>新建工单（选资产、填现象、P2）</td><td>状态「已提交」，拿到单号</td></tr>
+      <tr><td>2</td><td>operator1</td><td>详情页「提交复核」</td><td>状态「复核中」</td></tr>
+      <tr><td>3</td><td>manager</td><td>详情页「复核通过」</td><td>状态「已派单」</td></tr>
+      <tr><td>4</td><td>dispatch1</td><td>派单给 engineer1</td><td>责任人变化 + 审计</td></tr>
+      <tr><td>5</td><td>engineer1</td><td>接单</td><td>状态「处理中」</td></tr>
+      <tr><td>6</td><td>engineer1</td><td>填挂起原因 → 挂起 → 恢复</td><td>状态往返，SLA 不计挂起</td></tr>
+      <tr><td>7</td><td>engineer1</td><td>填根因 + 方案 → 完工</td><td>状态「已完工」</td></tr>
+      <tr><td>8</td><td>dispatch1</td><td>提交验收</td><td>状态「待验收」</td></tr>
+      <tr><td>9</td><td>qc1</td><td>验收通过</td><td>状态「已关闭」，看板闭环 +1</td></tr>
+      <tr><td>10</td><td>qc1</td><td>详情「审计」页签</td><td>事件顺序正确、无缺项</td></tr>
+    </table>
+
+    <h3>12.2 可控智能化全链路（本次重点）</h3>
+    <table>
+      <tr><th style="width:40px">#</th><th style="width:100px">角色</th><th>操作</th><th style="width:240px">预期</th></tr>
+      <tr><td>1</td><td>operator1</td><td>建单（P1，如「空压机排气温度过高」）+ 提交复核</td><td>状态「复核中」</td></tr>
+      <tr><td>2</td><td>manager</td><td>可控智能化 → 输入单号 → 运行</td><td>10–20 秒；链路橙点停在「人工闸门」</td></tr>
+      <tr><td>3</td><td>manager</td><td>看分类/置信度/分档</td><td>例：equipment / 0.80 / cross_check</td></tr>
+      <tr><td>4</td><td>manager</td><td>填备注 →「批准并续跑」</td><td>链路走完，全部变绿</td></tr>
+      <tr><td>5</td><td>manager</td><td>下滚看「执行追溯」</td><td>7 步时间线 + 工具明细 + 派单打分</td></tr>
+      <tr><td>6</td><td>manager</td><td>切到工单详情</td><td>责任人已改，<code>ai_*</code> 有值</td></tr>
+      <tr><td>7</td><td>admin</td><td>审计中心筛选该单号</td><td>看到 plan / tool.execution / verify</td></tr>
+      <tr><td>8</td><td>manager</td><td>回可控智能化 → 回滚派单</td><td>责任人恢复，新增 rollback 审计</td></tr>
+    </table>
+    <div class="warnbox">若第 2 步报「工单不存在」，确认工单号完整（<code>GD</code> + 12 位数字）；一直不返回时检查后端进程与模型网关连通性。</div>
+
+    <h2 id="faq">13 · 常见问题</h2>
+    <table>
+      <tr><th style="width:290px">问题</th><th>回答</th></tr>
+      <tr><td>提交复核被拒？</td><td>两个硬条件：故障现象非空、已关联资产或客户。缺哪个补哪个。</td></tr>
+      <tr><td>关闭报错？</td><td>关闭前必须同时有根本原因与处理方案，先点「编辑处理结果」补全。</td></tr>
+      <tr><td>质检员验收报 403？</td><td>这是已修复的缺陷（入口原先只认 <code>ticket:edit</code>）。现在凭 <code>flow:acceptance_pass</code> 即可。</td></tr>
+      <tr><td>AI 会不会自己关单？</td><td>不会。AI 只写 <code>ai_*</code> 建议字段，改状态必须走人工流转并受权限约束。</td></tr>
+      <tr><td>重复点运行会重复派单吗？</td><td>不会。幂等键命中返回 skipped；要重跑先回滚。</td></tr>
+      <tr><td>为什么 AI 说「无依据」？</td><td>检索相似度低于阈值。系统宁可不答也不编造；补 SOP 或转人工。</td></tr>
+      <tr><td>通知没收到？</td><td>查规则是否启用、条件是否满足、收件人是否解析到人（用预览验证），再看通知列表。</td></tr>
+      <tr><td>改了权限为什么没生效？</td><td>权限写在登录凭证里，需重新登录。</td></tr>
+    </table>
+
+    <h2 id="limit">14 · 边界与已知限制</h2>
+    <table>
+      <tr><th style="width:170px">项</th><th>现状</th></tr>
+      <tr><td>通知渠道</td><td>仅站内；短信/IM/邮件未接（字段已预留）</td></tr>
+      <tr><td>附件</td><td>未开放上传（表已预留）</td></tr>
+      <tr><td>ERP/MES 回写</td><td>关闭（<code>ENABLE_EXTERNAL_WRITES=false</code>），接口确定后再开</td></tr>
+      <tr><td>SLA 定时扫描</td><td>需外部计划任务每 5 分钟触发</td></tr>
+      <tr><td>MFA / 闲置登出</td><td>未实现，等保前统一做</td></tr>
+      <tr><td>备件库存</td><td>有表无接口，暂不做库存扣减</td></tr>
+      <tr><td>ROC 阈值标定</td><td>需 ≥50 条真实反馈，当前样本不足，阈值未动</td></tr>
+      <tr><td>影子模式</td><td><code>TOOL_AUTO_DISPATCH</code> 可关，关后 AI 只建议不落库</td></tr>
+    </table>
+
+    <h2>附 · 本次核查修复清单</h2>
+    <ol>
+      <li>质检员验收 403（流程卡死）→ 入口权限改为「可编辑 或 持有任一流程权限」</li>
+      <li>同秒建单 409 → 单号加同秒序号 + 重试</li>
+      <li>详情页看不到根因/方案/责任人/工时 → 补齐返回字段</li>
+      <li>可控智能化证据链丢事件 → 节点退出前提交；人工决策先落库再续跑</li>
+      <li>「计划工具」显示空 → 从工具计划回填</li>
+      <li>规划节点重复执行 → 推进 stage</li>
+      <li>派单派给管理岗 → 候选集限定可执行角色 + 技能分按熟练度归一</li>
+      <li>审核闸门页无待审列表 → 新增待审队列</li>
+      <li>知识库无文档清单 → 新增文档治理视图</li>
+      <li>通知规则配了不触发 → 补三个事件埋点，动态收件人优先取事件上下文</li>
+      <li>看板缺 MTTR → 补平均修复时长</li>
+    </ol>
+  </main>
+</div>
+</body>
+</html>
