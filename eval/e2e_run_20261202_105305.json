@@ -1,0 +1,2580 @@
+{
+  "run_at": "20261202_105305",
+  "main_ticket": "GD1202105305",
+  "ai_ticket": "GD1202105306",
+  "auto_ticket": "GD1202105317",
+  "steps": [
+    {
+      "step": 1,
+      "title": "读取资产台账",
+      "actor": "operator1",
+      "request": "GET /api/tickets/meta/assets",
+      "body": null,
+      "status": 200,
+      "ms": 22,
+      "ok": true,
+      "response": [
+        {
+          "id": 1,
+          "asset_no": "ASSET-DEMO-001",
+          "name": "3号数控机床",
+          "model": "CK6140",
+          "serial_no": "SN-CK6140-001",
+          "location": "一号工厂-机加工车间"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "创建工单（关联资产）",
+      "actor": "operator1",
+      "request": "POST /api/tickets",
+      "body": {
+        "ticket_type": "设备维修",
+        "fault_phenomenon": "3号数控机床主轴异响，转速超过 1200 转后振动明显，工件表面出现振纹",
+        "priority": "P2",
+        "asset_id": 1,
+        "source_channel": "web"
+      },
+      "status": 201,
+      "ms": 19,
+      "ok": true,
+      "response": {
+        "id": 34,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105305",
+        "ticket_type": "设备维修",
+        "priority": "P2",
+        "status": "raised",
+        "stage": "chief",
+        "source_channel": "web",
+        "fault_phenomenon": "3号数控机床主轴异响，转速超过 1200 转后振动明显，工件表面出现振纹",
+        "root_cause": null,
+        "solution": null,
+        "suspend_reason": null,
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": null,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": null,
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:05.938969+08:00",
+        "updated_at": "2026-12-02T10:53:05.938969+08:00",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 3,
+      "title": "提交复核 raised→reviewing",
+      "actor": "operator1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "reviewing"
+      },
+      "status": 200,
+      "ms": 23,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "reviewing",
+        "stage": "reviewing",
+        "requested": "reviewing",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：raised → reviewing"
+      }
+    },
+    {
+      "step": 4,
+      "title": "读取流转进度（权限过滤后的下一步）",
+      "actor": "operator1",
+      "request": "GET /api/tickets/GD1202105305/progress",
+      "body": null,
+      "status": 200,
+      "ms": 30,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "reviewing",
+        "stage": "reviewing",
+        "priority": "P2",
+        "assignee_id": null,
+        "creator_id": 6,
+        "created_at": "2026-12-02T10:53:05.938969+08:00",
+        "updated_at": "2026-12-02T10:53:05.962152+08:00",
+        "first_response_at": null,
+        "closed_at": null,
+        "age_minutes": 0.0,
+        "sla": {
+          "deadline": null,
+          "remaining_minutes": null,
+          "overdue": null
+        },
+        "visited_statuses": [
+          "raised",
+          "reviewing"
+        ],
+        "next_actions": [
+          {
+            "to_status": "raised",
+            "description": "退回补录",
+            "guard_expr": "信息不全退回补充",
+            "required_role": "supervisor",
+            "need_approval": false,
+            "allowed_for_current_user": false,
+            "required_fields": [],
+            "missing_fields": []
+          },
+          {
+            "to_status": "assigned",
+            "description": "复核通过并派单",
+            "guard_expr": "分类与优先级复核通过",
+            "required_role": "supervisor",
+            "need_approval": false,
+            "allowed_for_current_user": false,
+            "required_fields": [],
+            "missing_fields": []
+          }
+        ],
+        "pending_approvals": [],
+        "progress_pct": 29
+      }
+    },
+    {
+      "step": 5,
+      "title": "主管复核通过 reviewing→assigned",
+      "actor": "manager",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "assigned"
+      },
+      "status": 200,
+      "ms": 20,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "assigned",
+        "stage": "assigned",
+        "requested": "assigned",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：reviewing → assigned"
+      }
+    },
+    {
+      "step": 6,
+      "title": "读取工程师候选（派单依据）",
+      "actor": "dispatch1",
+      "request": "GET /api/rbac/users",
+      "body": null,
+      "status": 200,
+      "ms": 52,
+      "ok": true,
+      "response": [
+        {
+          "id": 1,
+          "username": "admin",
+          "display_name": "系统管理员",
+          "org_unit_id": 1,
+          "org_unit_name": "演示集团",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": true,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.905287+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "sys_admin"
+          ]
+        },
+        {
+          "id": 2,
+          "username": "manager",
+          "display_name": "维修主管",
+          "org_unit_id": 3,
+          "org_unit_name": "维修部",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.684862+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "supervisor"
+          ]
+        },
+        {
+          "id": 3,
+          "username": "dispatch1",
+          "display_name": "调度员",
+          "org_unit_id": 3,
+          "org_unit_name": "维修部",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.739648+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "dispatcher"
+          ]
+        },
+        {
+          "id": 4,
+          "username": "engineer1",
+          "display_name": "维修工程师",
+          "org_unit_id": 3,
+          "org_unit_name": "维修部",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.793544+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "engineer"
+          ]
+        },
+        {
+          "id": 5,
+          "username": "qc1",
+          "display_name": "质检员",
+          "org_unit_id": 3,
+          "org_unit_name": "维修部",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.845714+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "qc"
+          ]
+        },
+        {
+          "id": 6,
+          "username": "operator1",
+          "display_name": "操作工",
+          "org_unit_id": 3,
+          "org_unit_name": "维修部",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:53:05.549610+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "operator"
+          ]
+        },
+        {
+          "id": 7,
+          "username": "kbadmin",
+          "display_name": "知识库管理员",
+          "org_unit_id": 1,
+          "org_unit_name": "演示集团",
+          "email_masked": null,
+          "phone_masked": null,
+          "mfa_enabled": false,
+          "status": "active",
+          "last_login_at": "2026-12-02T10:24:08.344265+08:00",
+          "created_at": "2026-12-02T09:25:08.525892+08:00",
+          "roles": [
+            "kb_admin"
+          ]
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "title": "派单给工程师",
+      "actor": "dispatch1",
+      "request": "POST /api/tickets/GD1202105305/assign",
+      "body": {
+        "assignee_id": 4,
+        "reason": "按技能匹配 CNC 主轴类故障"
+      },
+      "status": 200,
+      "ms": 44,
+      "ok": true,
+      "response": {
+        "id": 34,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105305",
+        "ticket_type": "设备维修",
+        "priority": "P2",
+        "status": "assigned",
+        "stage": "assigned",
+        "source_channel": "web",
+        "fault_phenomenon": "3号数控机床主轴异响，转速超过 1200 转后振动明显，工件表面出现振纹",
+        "root_cause": null,
+        "solution": null,
+        "suspend_reason": null,
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": 4,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": null,
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:05.938969+08:00",
+        "updated_at": "2026-12-02T02:53:06.091605Z",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 8,
+      "title": "工程师接单 assigned→in_progress",
+      "actor": "engineer1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "in_progress"
+      },
+      "status": 200,
+      "ms": 17,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "in_progress",
+        "stage": "in_progress",
+        "requested": "in_progress",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：assigned → in_progress"
+      }
+    },
+    {
+      "step": 9,
+      "title": "挂起（等备件）in_progress→awaiting",
+      "actor": "engineer1",
+      "request": "PATCH /api/tickets/GD1202105305",
+      "body": {
+        "suspend_reason": "等待主轴轴承备件到货"
+      },
+      "status": 200,
+      "ms": 14,
+      "ok": true,
+      "response": {
+        "id": 34,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105305",
+        "ticket_type": "设备维修",
+        "priority": "P2",
+        "status": "in_progress",
+        "stage": "in_progress",
+        "source_channel": "web",
+        "fault_phenomenon": "3号数控机床主轴异响，转速超过 1200 转后振动明显，工件表面出现振纹",
+        "root_cause": null,
+        "solution": null,
+        "suspend_reason": "等待主轴轴承备件到货",
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": 4,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": "2026-12-02T10:53:06.136164+08:00",
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:05.938969+08:00",
+        "updated_at": "2026-12-02T02:53:06.151243Z",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 10,
+      "title": "挂起流转 in_progress→awaiting",
+      "actor": "engineer1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "awaiting"
+      },
+      "status": 200,
+      "ms": 11,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "awaiting",
+        "stage": "awaiting",
+        "requested": "awaiting",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：in_progress → awaiting"
+      }
+    },
+    {
+      "step": 11,
+      "title": "备件到货恢复 awaiting→in_progress",
+      "actor": "engineer1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "in_progress"
+      },
+      "status": 200,
+      "ms": 9,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "in_progress",
+        "stage": "in_progress",
+        "requested": "in_progress",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：awaiting → in_progress"
+      }
+    },
+    {
+      "step": 12,
+      "title": "填写处理记录",
+      "actor": "engineer1",
+      "request": "PATCH /api/tickets/GD1202105305",
+      "body": {
+        "solution": "更换主轴前轴承 7014C 一对，重新预紧并做动平衡，试切 30 件无振纹",
+        "root_cause": "主轴前轴承磨损导致径向间隙超差",
+        "labor_hours": 2.5
+      },
+      "status": 200,
+      "ms": 9,
+      "ok": true,
+      "response": {
+        "id": 34,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105305",
+        "ticket_type": "设备维修",
+        "priority": "P2",
+        "status": "in_progress",
+        "stage": "in_progress",
+        "source_channel": "web",
+        "fault_phenomenon": "3号数控机床主轴异响，转速超过 1200 转后振动明显，工件表面出现振纹",
+        "root_cause": "主轴前轴承磨损导致径向间隙超差",
+        "solution": "更换主轴前轴承 7014C 一对，重新预紧并做动平衡，试切 30 件无振纹",
+        "suspend_reason": null,
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": 4,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": "2026-12-02T10:53:06.136164+08:00",
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:05.938969+08:00",
+        "updated_at": "2026-12-02T02:53:06.184181Z",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 13,
+      "title": "完工 in_progress→completed",
+      "actor": "engineer1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "completed"
+      },
+      "status": 200,
+      "ms": 9,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "completed",
+        "stage": "completed",
+        "requested": "completed",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：in_progress → completed"
+      }
+    },
+    {
+      "step": 14,
+      "title": "提交验收 completed→pending_review",
+      "actor": "dispatch1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "pending_review"
+      },
+      "status": 200,
+      "ms": 7,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "pending_review",
+        "stage": "pending_review",
+        "requested": "pending_review",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：completed → pending_review"
+      }
+    },
+    {
+      "step": 15,
+      "title": "质检验收通过 pending_review→closed",
+      "actor": "qc1",
+      "request": "POST /api/tickets/GD1202105305/transition",
+      "body": {
+        "to_status": "closed"
+      },
+      "status": 200,
+      "ms": 6,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105305",
+        "status": "closed",
+        "stage": "closed",
+        "requested": "closed",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：pending_review → closed"
+      }
+    },
+    {
+      "step": 16,
+      "title": "工单审计链",
+      "actor": "qc1",
+      "request": "GET /api/tickets/GD1202105305/audit",
+      "body": null,
+      "status": 200,
+      "ms": 7,
+      "ok": true,
+      "response": [
+        {
+          "id": 655,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 5,
+          "detail": {
+            "to": "closed",
+            "from": "pending_review",
+            "reason": null,
+            "applied": "closed",
+            "guard_expr": "报修人/质检复检通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.208107+08:00"
+        },
+        {
+          "id": 654,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "detail": {
+            "to": "pending_review",
+            "from": "completed",
+            "reason": null,
+            "applied": "pending_review",
+            "guard_expr": "完工报告已提交",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.201601+08:00"
+        },
+        {
+          "id": 653,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "completed",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "completed",
+            "guard_expr": "修复并自测通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.193070+08:00"
+        },
+        {
+          "id": 652,
+          "action": "ticket.patch",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "changed_fields": [
+              "root_cause",
+              "solution"
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.183368+08:00"
+        },
+        {
+          "id": 651,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "in_progress",
+            "from": "awaiting",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "等待条件解除",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.173800+08:00"
+        },
+        {
+          "id": 650,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "awaiting",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "awaiting",
+            "guard_expr": "挂起原因必填",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.163409+08:00"
+        },
+        {
+          "id": 649,
+          "action": "ticket.patch",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "changed_fields": [
+              "suspend_reason"
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.150171+08:00"
+        },
+        {
+          "id": 648,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "in_progress",
+            "from": "assigned",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "责任人已接单",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.134008+08:00"
+        },
+        {
+          "id": 647,
+          "action": "notification.dispatched",
+          "actor_type": "system",
+          "actor_id": null,
+          "detail": {
+            "title": "新派单：GD1202105305",
+            "channels": [
+              "in_app"
+            ],
+            "rule_code": "ASSIGN-NOTIFY",
+            "event_type": "ticket.assigned",
+            "recipients": [
+              4
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.102963+08:00"
+        },
+        {
+          "id": 646,
+          "action": "ticket.assign",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "detail": {
+            "to": 4,
+            "from": null,
+            "reason": "按技能匹配 CNC 主轴类故障"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.090131+08:00"
+        },
+        {
+          "id": 645,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 2,
+          "detail": {
+            "to": "assigned",
+            "from": "reviewing",
+            "reason": null,
+            "applied": "assigned",
+            "guard_expr": "分类与优先级复核通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.016163+08:00"
+        },
+        {
+          "id": 644,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "detail": {
+            "to": "reviewing",
+            "from": "raised",
+            "reason": null,
+            "applied": "reviewing",
+            "guard_expr": "描述非空且已关联资产/客户",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.962152+08:00"
+        },
+        {
+          "id": 643,
+          "action": "ticket.create",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "detail": {
+            "priority": "P2",
+            "ticket_type": "设备维修"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.938969+08:00"
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "title": "工单时间线",
+      "actor": "qc1",
+      "request": "GET /api/tickets/GD1202105305/timeline",
+      "body": null,
+      "status": 200,
+      "ms": 6,
+      "ok": true,
+      "response": [
+        {
+          "id": 643,
+          "event_id": "3c1415a5-fbf1-4926-90c3-968d7bdf36b7",
+          "action": "ticket.create",
+          "title": "工单创建",
+          "description": "设备维修 / P2",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "detail": {
+            "priority": "P2",
+            "ticket_type": "设备维修"
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:05.938969+08:00"
+        },
+        {
+          "id": 644,
+          "event_id": "52eb2e30-233c-4a77-b183-6bf1cfb1cd75",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "raised → reviewing",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "detail": {
+            "to": "reviewing",
+            "from": "raised",
+            "reason": null,
+            "applied": "reviewing",
+            "guard_expr": "描述非空且已关联资产/客户",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:05.962152+08:00"
+        },
+        {
+          "id": 645,
+          "event_id": "4e69b22c-ae8d-443e-a82b-3a1f9bef102a",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "reviewing → assigned",
+          "actor_type": "agent",
+          "actor_id": 2,
+          "detail": {
+            "to": "assigned",
+            "from": "reviewing",
+            "reason": null,
+            "applied": "assigned",
+            "guard_expr": "分类与优先级复核通过",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.016163+08:00"
+        },
+        {
+          "id": 646,
+          "event_id": "f5bc2984-3c58-4702-a00b-46eb92d24c83",
+          "action": "ticket.assign",
+          "title": "派单 / 转派",
+          "description": "责任人 None → 4",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "detail": {
+            "to": 4,
+            "from": null,
+            "reason": "按技能匹配 CNC 主轴类故障"
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.090131+08:00"
+        },
+        {
+          "id": 647,
+          "event_id": "9c6cc46a-c596-4309-a648-a5d02b215ef7",
+          "action": "notification.dispatched",
+          "title": "notification.dispatched",
+          "description": null,
+          "actor_type": "system",
+          "actor_id": null,
+          "detail": {
+            "title": "新派单：GD1202105305",
+            "channels": [
+              "in_app"
+            ],
+            "rule_code": "ASSIGN-NOTIFY",
+            "event_type": "ticket.assigned",
+            "recipients": [
+              4
+            ]
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.102963+08:00"
+        },
+        {
+          "id": 648,
+          "event_id": "bedd2f7e-c6a7-4e42-8e5d-a86dbf506381",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "assigned → in_progress",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "in_progress",
+            "from": "assigned",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "责任人已接单",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.134008+08:00"
+        },
+        {
+          "id": 649,
+          "event_id": "c243bdd6-fce9-460c-8ce0-791bf0691561",
+          "action": "ticket.patch",
+          "title": "信息更新",
+          "description": "更新字段：suspend_reason",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "changed_fields": [
+              "suspend_reason"
+            ]
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.150171+08:00"
+        },
+        {
+          "id": 650,
+          "event_id": "879c01e2-2967-41e3-aedc-73113e70e727",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "in_progress → awaiting",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "awaiting",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "awaiting",
+            "guard_expr": "挂起原因必填",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.163409+08:00"
+        },
+        {
+          "id": 651,
+          "event_id": "95d3b72b-e381-41d8-8f5b-6dd0c8f81c09",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "awaiting → in_progress",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "in_progress",
+            "from": "awaiting",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "等待条件解除",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.173800+08:00"
+        },
+        {
+          "id": 652,
+          "event_id": "17e21719-5ef6-46ef-8437-e7e21009b7e9",
+          "action": "ticket.patch",
+          "title": "信息更新",
+          "description": "更新字段：root_cause、solution",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "changed_fields": [
+              "root_cause",
+              "solution"
+            ]
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.183368+08:00"
+        },
+        {
+          "id": 653,
+          "event_id": "333f7c28-aa16-4085-9de3-4a2be5ec0a28",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "in_progress → completed",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "detail": {
+            "to": "completed",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "completed",
+            "guard_expr": "修复并自测通过",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.193070+08:00"
+        },
+        {
+          "id": 654,
+          "event_id": "df892723-90c2-4b11-ab85-a0a16a9d3ec9",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "completed → pending_review",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "detail": {
+            "to": "pending_review",
+            "from": "completed",
+            "reason": null,
+            "applied": "pending_review",
+            "guard_expr": "完工报告已提交",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.201601+08:00"
+        },
+        {
+          "id": 655,
+          "event_id": "837088c3-8f3f-43be-b18f-47bfe81831cd",
+          "action": "ticket.transition",
+          "title": "状态流转",
+          "description": "pending_review → closed",
+          "actor_type": "agent",
+          "actor_id": 5,
+          "detail": {
+            "to": "closed",
+            "from": "pending_review",
+            "reason": null,
+            "applied": "closed",
+            "guard_expr": "报修人/质检复检通过",
+            "approval_id": null
+          },
+          "degraded": false,
+          "failure_reason": null,
+          "occurred_at": "2026-12-02T10:53:06.208107+08:00"
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "title": "全局审计（管理端）",
+      "actor": "admin",
+      "request": "GET /api/audit?limit=20",
+      "body": null,
+      "status": 200,
+      "ms": 13,
+      "ok": true,
+      "response": [
+        {
+          "id": 655,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 5,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "closed",
+            "from": "pending_review",
+            "reason": null,
+            "applied": "closed",
+            "guard_expr": "报修人/质检复检通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.208107+08:00"
+        },
+        {
+          "id": 654,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "pending_review",
+            "from": "completed",
+            "reason": null,
+            "applied": "pending_review",
+            "guard_expr": "完工报告已提交",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.201601+08:00"
+        },
+        {
+          "id": 653,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "completed",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "completed",
+            "guard_expr": "修复并自测通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.193070+08:00"
+        },
+        {
+          "id": 652,
+          "ticket_id": 34,
+          "action": "ticket.patch",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "changed_fields": [
+              "root_cause",
+              "solution"
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.183368+08:00"
+        },
+        {
+          "id": 651,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "in_progress",
+            "from": "awaiting",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "等待条件解除",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.173800+08:00"
+        },
+        {
+          "id": 650,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "awaiting",
+            "from": "in_progress",
+            "reason": null,
+            "applied": "awaiting",
+            "guard_expr": "挂起原因必填",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.163409+08:00"
+        },
+        {
+          "id": 649,
+          "ticket_id": 34,
+          "action": "ticket.patch",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "changed_fields": [
+              "suspend_reason"
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.150171+08:00"
+        },
+        {
+          "id": 648,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "in_progress",
+            "from": "assigned",
+            "reason": null,
+            "applied": "in_progress",
+            "guard_expr": "责任人已接单",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.134008+08:00"
+        },
+        {
+          "id": 647,
+          "ticket_id": 34,
+          "action": "notification.dispatched",
+          "actor_type": "system",
+          "actor_id": null,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "title": "新派单：GD1202105305",
+            "channels": [
+              "in_app"
+            ],
+            "rule_code": "ASSIGN-NOTIFY",
+            "event_type": "ticket.assigned",
+            "recipients": [
+              4
+            ]
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.102963+08:00"
+        },
+        {
+          "id": 646,
+          "ticket_id": 34,
+          "action": "ticket.assign",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": 4,
+            "from": null,
+            "reason": "按技能匹配 CNC 主轴类故障"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.090131+08:00"
+        },
+        {
+          "id": 645,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 2,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "assigned",
+            "from": "reviewing",
+            "reason": null,
+            "applied": "assigned",
+            "guard_expr": "分类与优先级复核通过",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:06.016163+08:00"
+        },
+        {
+          "id": 644,
+          "ticket_id": 34,
+          "action": "ticket.transition",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "to": "reviewing",
+            "from": "raised",
+            "reason": null,
+            "applied": "reviewing",
+            "guard_expr": "描述非空且已关联资产/客户",
+            "approval_id": null
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.962152+08:00"
+        },
+        {
+          "id": 643,
+          "ticket_id": 34,
+          "action": "ticket.create",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "thread_id": "GD1202105305",
+          "detail": {
+            "priority": "P2",
+            "ticket_type": "设备维修"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.938969+08:00"
+        },
+        {
+          "id": 642,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 1,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "sys_admin"
+            ],
+            "username": "admin"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.853109+08:00"
+        },
+        {
+          "id": 641,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 5,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "qc"
+            ],
+            "username": "qc1"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.800872+08:00"
+        },
+        {
+          "id": 640,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 4,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "engineer"
+            ],
+            "username": "engineer1"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.748389+08:00"
+        },
+        {
+          "id": 639,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 3,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "dispatcher"
+            ],
+            "username": "dispatch1"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.693871+08:00"
+        },
+        {
+          "id": 638,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 2,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "supervisor"
+            ],
+            "username": "manager"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.596892+08:00"
+        },
+        {
+          "id": 637,
+          "ticket_id": null,
+          "action": "auth.login",
+          "actor_type": "agent",
+          "actor_id": 6,
+          "thread_id": null,
+          "detail": {
+            "roles": [
+              "operator"
+            ],
+            "username": "operator1"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:53:05.351308+08:00"
+        },
+        {
+          "id": 636,
+          "ticket_id": null,
+          "action": "form.create",
+          "actor_type": "agent",
+          "actor_id": 1,
+          "thread_id": null,
+          "detail": {
+            "version": 4,
+            "ticket_type": "__probe__"
+          },
+          "failure_reason": null,
+          "retry_count": 0,
+          "degraded": false,
+          "occurred_at": "2026-12-02T10:52:38.590860+08:00"
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "title": "创建第二张工单（起草演示）",
+      "actor": "operator1",
+      "request": "POST /api/tickets",
+      "body": {
+        "ticket_type": "设备维修",
+        "fault_phenomenon": "注塑机液压系统压力异常排查",
+        "priority": "P2",
+        "asset_id": 1,
+        "source_channel": "phone"
+      },
+      "status": 201,
+      "ms": 6,
+      "ok": true,
+      "response": {
+        "id": 35,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105306",
+        "ticket_type": "设备维修",
+        "priority": "P2",
+        "status": "raised",
+        "stage": "chief",
+        "source_channel": "phone",
+        "fault_phenomenon": "注塑机液压系统压力异常排查",
+        "root_cause": null,
+        "solution": null,
+        "suspend_reason": null,
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": null,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": null,
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:06.243472+08:00",
+        "updated_at": "2026-12-02T10:53:06.243472+08:00",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 21,
+      "title": "提交复核",
+      "actor": "operator1",
+      "request": "POST /api/tickets/GD1202105306/transition",
+      "body": {
+        "to_status": "reviewing"
+      },
+      "status": 200,
+      "ms": 16,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105306",
+        "status": "reviewing",
+        "stage": "reviewing",
+        "requested": "reviewing",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：raised → reviewing"
+      }
+    },
+    {
+      "step": 22,
+      "title": "触发起草图（分类→置信度→起草→闸门）",
+      "actor": "manager",
+      "request": "POST /api/agent/run",
+      "body": {
+        "ticket_no": "GD1202105306"
+      },
+      "status": 200,
+      "ms": 11065,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105306",
+        "stage": "gate",
+        "category": "equipment",
+        "confidence": 0.773,
+        "decision": "cross_check",
+        "draft": "依据设备记录 EQ-2024-002 的排查结论，按停机泄压、更换渗漏接头 O 型圈、更换油泵轴封、补油、清洗冷却器降温的顺序处理液压系统压力波动，并落实换油与油温报警预防措施。",
+        "waiting_human": true,
+        "result": null,
+        "next": [
+          "gate"
+        ]
+      }
+    },
+    {
+      "step": 23,
+      "title": "查询图状态（断点可见）",
+      "actor": "manager",
+      "request": "GET /api/agent/GD1202105306/state",
+      "body": null,
+      "status": 200,
+      "ms": 160,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105306",
+        "stage": "gate",
+        "category": "equipment",
+        "confidence": 0.773,
+        "decision": "cross_check",
+        "draft": "依据设备记录 EQ-2024-002 的排查结论，按停机泄压、更换渗漏接头 O 型圈、更换油泵轴封、补油、清洗冷却器降温的顺序处理液压系统压力波动，并落实换油与油温报警预防措施。",
+        "waiting_human": true,
+        "result": null,
+        "next": [
+          "gate"
+        ]
+      }
+    },
+    {
+      "step": 24,
+      "title": "人工闸门批准（Command resume）",
+      "actor": "manager",
+      "request": "POST /api/agent/GD1202105306/resume",
+      "body": {
+        "decision": "approve",
+        "note": "诊断方向正确，方案可执行"
+      },
+      "status": 200,
+      "ms": 196,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105306",
+        "stage": "done",
+        "category": "equipment",
+        "confidence": 0.773,
+        "decision": "cross_check",
+        "draft": "依据设备记录 EQ-2024-002 的排查结论，按停机泄压、更换渗漏接头 O 型圈、更换油泵轴封、补油、清洗冷却器降温的顺序处理液压系统压力波动，并落实换油与油温报警预防措施。",
+        "waiting_human": false,
+        "result": "GD1202105306 分类=equipment 置信度=0.773 分档=cross_check 人工=approve",
+        "next": []
+      }
+    },
+    {
+      "step": 25,
+      "title": "审核通过并派单 reviewing→assigned",
+      "actor": "manager",
+      "request": "POST /api/tickets/GD1202105306/transition",
+      "body": {
+        "to_status": "assigned"
+      },
+      "status": 200,
+      "ms": 19,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105306",
+        "status": "assigned",
+        "stage": "assigned",
+        "requested": "assigned",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：reviewing → assigned"
+      }
+    },
+    {
+      "step": 26,
+      "title": "查看对客回复记录",
+      "actor": "manager",
+      "request": "GET /api/replies/GD1202105306",
+      "body": null,
+      "status": 200,
+      "ms": 20,
+      "ok": true,
+      "response": []
+    },
+    {
+      "step": 27,
+      "title": "发布对客回复（以人工决策为准）",
+      "actor": "manager",
+      "request": "POST /api/replies/GD1202105306/publish",
+      "body": {
+        "content": "已受理，液压压力不足初步判断为溢流阀卡滞或泵磨损，工程师今日上门，预计 4 小时内恢复。"
+      },
+      "status": 200,
+      "ms": 211,
+      "ok": true,
+      "response": {
+        "published": true,
+        "replay": false,
+        "reply_id": 4,
+        "comment_id": 18,
+        "ticket_no": "GD1202105306",
+        "decision": "approve",
+        "sent_at": null,
+        "notify": {
+          "matched": 1,
+          "recipients": [
+            6
+          ]
+        }
+      }
+    },
+    {
+      "step": 28,
+      "title": "创建第三张工单（可控智能化演示）",
+      "actor": "operator1",
+      "request": "POST /api/tickets",
+      "body": {
+        "ticket_type": "设备维修",
+        "fault_phenomenon": "1号冲床离合器打滑，滑块下行无力，偶发连冲，存在安全隐患",
+        "priority": "P1",
+        "asset_id": 1,
+        "source_channel": "sensor"
+      },
+      "status": 201,
+      "ms": 24,
+      "ok": true,
+      "response": {
+        "id": 36,
+        "tenant_id": 1,
+        "ticket_no": "GD1202105317",
+        "ticket_type": "设备维修",
+        "priority": "P1",
+        "status": "raised",
+        "stage": "chief",
+        "source_channel": "sensor",
+        "fault_phenomenon": "1号冲床离合器打滑，滑块下行无力，偶发连冲，存在安全隐患",
+        "root_cause": null,
+        "solution": null,
+        "suspend_reason": null,
+        "downtime_minutes": null,
+        "work_hours": null,
+        "acceptance_result": null,
+        "spare_parts": [],
+        "asset_id": 1,
+        "customer_id": null,
+        "parent_ticket_id": null,
+        "org_unit_id": null,
+        "product_model": null,
+        "serial_no": null,
+        "impact_scope": null,
+        "assignee_id": null,
+        "assignee_name": null,
+        "creator_id": 6,
+        "ai_category": null,
+        "ai_confidence": null,
+        "ai_evidence": [],
+        "ai_review_status": "pending",
+        "sla_deadline": null,
+        "first_response_at": null,
+        "resolved_at": null,
+        "created_at": "2026-12-02T10:53:17.947153+08:00",
+        "updated_at": "2026-12-02T10:53:17.947153+08:00",
+        "closed_at": null
+      }
+    },
+    {
+      "step": 29,
+      "title": "提交复核",
+      "actor": "operator1",
+      "request": "POST /api/tickets/GD1202105317/transition",
+      "body": {
+        "to_status": "reviewing"
+      },
+      "status": 200,
+      "ms": 20,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105317",
+        "status": "reviewing",
+        "stage": "reviewing",
+        "requested": "reviewing",
+        "need_approval": false,
+        "approval_id": null,
+        "reused_approval": false,
+        "message": "流转完成：raised → reviewing"
+      }
+    },
+    {
+      "step": 30,
+      "title": "运行可控智能化图（chief→classifier→drafter→gate）",
+      "actor": "manager",
+      "request": "POST /api/automation/run",
+      "body": {
+        "ticket_no": "GD1202105317"
+      },
+      "status": 200,
+      "ms": 5751,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105317",
+        "stage": "gate",
+        "category": "safety",
+        "confidence": 0.833,
+        "decision": "cross_check",
+        "waiting_human": true,
+        "next": [
+          "gate"
+        ],
+        "result": null,
+        "planned_tools": [],
+        "tool_results": [],
+        "dispatch_explanation": {},
+        "failure_kind": null,
+        "degraded": false
+      }
+    },
+    {
+      "step": 31,
+      "title": "查看工具清单与风险分级",
+      "actor": "manager",
+      "request": "GET /api/automation/tools",
+      "body": null,
+      "status": 200,
+      "ms": 18,
+      "ok": true,
+      "response": {
+        "tools": [
+          {
+            "name": "ticket.read",
+            "risk": "low",
+            "permission": "ticket:view",
+            "description": "读取工单字段用于规划"
+          },
+          {
+            "name": "user.load",
+            "risk": "low",
+            "permission": "ticket:view",
+            "description": "读取候选人技能与负载"
+          },
+          {
+            "name": "ticket.assign",
+            "risk": "medium",
+            "permission": "ticket:assign",
+            "description": "派单：只改 assignee_id，不改业务状态"
+          },
+          {
+            "name": "ticket.add_comment",
+            "risk": "medium",
+            "permission": "ticket:edit",
+            "description": "写入内部备注草稿，质检前 is_draft=true"
+          }
+        ]
+      }
+    },
+    {
+      "step": 32,
+      "title": "人工闸门批准 → planner→tool→verify",
+      "actor": "manager",
+      "request": "POST /api/automation/GD1202105317/resume",
+      "body": {
+        "decision": "approve",
+        "note": "同意受控派单，先停机挂牌再检修"
+      },
+      "status": 200,
+      "ms": 288,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105317",
+        "stage": "done",
+        "category": "safety",
+        "confidence": 0.833,
+        "decision": "cross_check",
+        "waiting_human": false,
+        "next": [],
+        "result": "GD1202105317 分类=safety 置信度=0.833 工具成功=2 跳过=0 失败=0 派单=2 降级=False",
+        "planned_tools": [
+          "ticket.read",
+          "ticket.assign"
+        ],
+        "tool_results": [
+          {
+            "tool": "ticket.read",
+            "execution_id": 46,
+            "risk": "low",
+            "status": "succeeded",
+            "result": {
+              "ticket_no": "GD1202105317",
+              "status": "reviewing",
+              "priority": "P1",
+              "assignee_id": null,
+              "org_unit_id": null,
+              "ai_category": "safety",
+              "ai_confidence": 0.833,
+              "ai_review_status": "pending"
+            },
+            "need_human": false,
+            "planned_reason": "读取派单上下文（状态 / 组织 / 当前 AI 建议）"
+          },
+          {
+            "tool": "ticket.assign",
+            "execution_id": 47,
+            "risk": "medium",
+            "status": "succeeded",
+            "result": {
+              "ticket_no": "GD1202105317",
+              "assignee_id": 2,
+              "status": "reviewing"
+            },
+            "need_human": false,
+            "planned_reason": "按技能/负载/就近/SLA 加权选中 维修主管"
+          }
+        ],
+        "dispatch_explanation": {
+          "rule_version": "dispatch-rule-v1",
+          "source": "rule",
+          "candidates": [
+            {
+              "user_id": 2,
+              "name": "维修主管",
+              "skill_hit": 1,
+              "active_load": 0,
+              "score": 0.77
+            },
+            {
+              "user_id": 4,
+              "name": "维修工程师",
+              "skill_hit": 1,
+              "active_load": 5,
+              "score": 0.4817
+            }
+          ],
+          "weights": {
+            "skill": 0.4,
+            "load": 0.25,
+            "near": 0.15,
+            "sla": 0.2
+          }
+        },
+        "failure_kind": null,
+        "degraded": false
+      }
+    },
+    {
+      "step": 33,
+      "title": "执行追溯（工具/审计/时间线）",
+      "actor": "manager",
+      "request": "GET /api/automation/GD1202105317/trace",
+      "body": null,
+      "status": 200,
+      "ms": 132,
+      "ok": true,
+      "response": {
+        "ticket_no": "GD1202105317",
+        "stage": "done",
+        "state": {
+          "category": "safety",
+          "priority": "P1",
+          "confidence": 0.833,
+          "decision": "cross_check",
+          "human_decision": "approve",
+          "human_note": "同意受控派单，先停机挂牌再检修",
+          "tool_plan": [
+            {
+              "tool": "ticket.read",
+              "args": {
+                "ticket_no": "GD1202105317"
+              },
+              "reason": "读取派单上下文（状态 / 组织 / 当前 AI 建议）",
+              "risk": "low"
+            },
+            {
+              "tool": "ticket.assign",
+              "args": {
+                "assignee_id": 2,
+                "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）"
+              },
+              "reason": "按技能/负载/就近/SLA 加权选中 维修主管",
+              "risk": "medium"
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "ticket.read",
+              "execution_id": 46,
+              "risk": "low",
+              "status": "succeeded",
+              "result": {
+                "ticket_no": "GD1202105317",
+                "status": "reviewing",
+                "priority": "P1",
+                "assignee_id": null,
+                "org_unit_id": null,
+                "ai_category": "safety",
+                "ai_confidence": 0.833,
+                "ai_review_status": "pending"
+              },
+              "need_human": false,
+              "planned_reason": "读取派单上下文（状态 / 组织 / 当前 AI 建议）"
+            },
+            {
+              "tool": "ticket.assign",
+              "execution_id": 47,
+              "risk": "medium",
+              "status": "succeeded",
+              "result": {
+                "ticket_no": "GD1202105317",
+                "assignee_id": 2,
+                "status": "reviewing"
+              },
+              "need_human": false,
+              "planned_reason": "按技能/负载/就近/SLA 加权选中 维修主管"
+            }
+          ],
+          "dispatch_explanation": {
+            "rule_version": "dispatch-rule-v1",
+            "source": "rule",
+            "candidates": [
+              {
+                "user_id": 2,
+                "name": "维修主管",
+                "skill_hit": 1,
+                "active_load": 0,
+                "score": 0.77
+              },
+              {
+                "user_id": 4,
+                "name": "维修工程师",
+                "skill_hit": 1,
+                "active_load": 5,
+                "score": 0.4817
+              }
+            ],
+            "weights": {
+              "skill": 0.4,
+              "load": 0.25,
+              "near": 0.15,
+              "sla": 0.2
+            }
+          },
+          "failure_kind": "",
+          "degraded": false,
+          "result": "GD1202105317 分类=safety 置信度=0.833 工具成功=2 跳过=0 失败=0 派单=2 降级=False",
+          "waiting_human": false
+        },
+        "tool_executions": [
+          {
+            "id": 46,
+            "tool_name": "ticket.read",
+            "status": "succeeded",
+            "tool_args": {
+              "_actor_id": 2,
+              "ticket_no": "GD1202105317"
+            },
+            "result": {
+              "status": "reviewing",
+              "priority": "P1",
+              "ticket_no": "GD1202105317",
+              "ai_category": "safety",
+              "assignee_id": null,
+              "org_unit_id": null,
+              "ai_confidence": 0.833,
+              "ai_review_status": "pending"
+            },
+            "error": null,
+            "retry_count": 0,
+            "idempotency_key": "b9f63df5db981847b143529d38692cb45646450a0e7c46e51976efbeb170fa0c",
+            "created_at": "2026-12-02T10:53:23.930664+08:00"
+          },
+          {
+            "id": 47,
+            "tool_name": "ticket.assign",
+            "status": "succeeded",
+            "tool_args": {
+              "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）",
+              "_actor_id": 2,
+              "assignee_id": 2
+            },
+            "result": {
+              "status": "reviewing",
+              "ticket_no": "GD1202105317",
+              "assignee_id": 2
+            },
+            "error": null,
+            "retry_count": 0,
+            "idempotency_key": "aa7f845f90da56ab464d062c28d5659ee0d2a52c09bf29e6487e376037d6d476",
+            "created_at": "2026-12-02T10:53:23.948324+08:00"
+          }
+        ],
+        "audit_events": [
+          {
+            "action": "agent.verify",
+            "detail": {
+              "failed": 0,
+              "skipped": 0,
+              "degraded": false,
+              "succeeded": 2,
+              "failure_kind": "",
+              "dispatch_explanation": {
+                "source": "rule",
+                "weights": {
+                  "sla": 0.2,
+                  "load": 0.25,
+                  "near": 0.15,
+                  "skill": 0.4
+                },
+                "candidates": [
+                  {
+                    "name": "维修主管",
+                    "score": 0.77,
+                    "user_id": 2,
+                    "skill_hit": 1,
+                    "active_load": 0
+                  },
+                  {
+                    "name": "维修工程师",
+                    "score": 0.4817,
+                    "user_id": 4,
+                    "skill_hit": 1,
+                    "active_load": 5
+                  }
+                ],
+                "rule_version": "dispatch-rule-v1"
+              }
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.984515+08:00"
+          },
+          {
+            "action": "tool.execution",
+            "detail": {
+              "args": {
+                "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）",
+                "assignee_id": 2
+              },
+              "risk": "medium",
+              "tool": "ticket.assign",
+              "result": {
+                "status": "reviewing",
+                "ticket_no": "GD1202105317",
+                "assignee_id": 2
+              },
+              "status": "succeeded",
+              "execution_id": 47
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.977506+08:00"
+          },
+          {
+            "action": "notification.dispatched",
+            "detail": {
+              "title": "新派单：GD1202105317",
+              "channels": [
+                "in_app"
+              ],
+              "rule_code": "ASSIGN-NOTIFY",
+              "event_type": "ticket.assigned",
+              "recipients": [
+                2
+              ]
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.962801+08:00"
+          },
+          {
+            "action": "ticket.assign",
+            "detail": {
+              "to": 2,
+              "from": null,
+              "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）"
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.952612+08:00"
+          },
+          {
+            "action": "tool.execution",
+            "detail": {
+              "args": {
+                "ticket_no": "GD1202105317"
+              },
+              "risk": "low",
+              "tool": "ticket.read",
+              "result": {
+                "status": "reviewing",
+                "priority": "P1",
+                "ticket_no": "GD1202105317",
+                "ai_category": "safety",
+                "assignee_id": null,
+                "org_unit_id": null,
+                "ai_confidence": 0.833,
+                "ai_review_status": "pending"
+              },
+              "status": "succeeded",
+              "execution_id": 46
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.948324+08:00"
+          },
+          {
+            "action": "agent.plan",
+            "detail": {
+              "tools": [
+                "ticket.read",
+                "ticket.assign"
+              ],
+              "explanation": {
+                "source": "rule",
+                "weights": {
+                  "sla": 0.2,
+                  "load": 0.25,
+                  "near": 0.15,
+                  "skill": 0.4
+                },
+                "candidates": [
+                  {
+                    "name": "维修主管",
+                    "score": 0.77,
+                    "user_id": 2,
+                    "skill_hit": 1,
+                    "active_load": 0
+                  },
+                  {
+                    "name": "维修工程师",
+                    "score": 0.4817,
+                    "user_id": 4,
+                    "skill_hit": 1,
+                    "active_load": 5
+                  }
+                ],
+                "rule_version": "dispatch-rule-v1"
+              }
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.905530+08:00"
+          },
+          {
+            "action": "agent.human_decision.b4",
+            "detail": {
+              "note": "同意受控派单，先停机挂牌再检修",
+              "stage": "gate",
+              "decision": "approve"
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.891704+08:00"
+          },
+          {
+            "action": "agent.run.b4",
+            "detail": {
+              "next": [
+                "gate"
+              ],
+              "stage": "gate"
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:23.722342+08:00"
+          },
+          {
+            "action": "ticket.transition",
+            "detail": {
+              "to": "reviewing",
+              "from": "raised",
+              "reason": null,
+              "applied": "reviewing",
+              "guard_expr": "描述非空且已关联资产/客户",
+              "approval_id": null
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:17.971029+08:00"
+          },
+          {
+            "action": "ticket.create",
+            "detail": {
+              "priority": "P1",
+              "ticket_type": "设备维修"
+            },
+            "degraded": false,
+            "failure_reason": null,
+            "occurred_at": "2026-12-02T10:53:17.947153+08:00"
+          }
+        ],
+        "timeline": [
+          {
+            "at": "2026-12-02T10:53:23.722342+08:00",
+            "kind": "run",
+            "title": "触发可控智能化",
+            "note": "分类 safety｜置信度 0.83｜分档 cross_check｜暂停于 gate",
+            "status": "ok",
+            "detail": {
+              "next": [
+                "gate"
+              ],
+              "stage": "gate"
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.891704+08:00",
+            "kind": "gate",
+            "title": "人工闸门决策",
+            "note": "决策 approve｜备注 同意受控派单，先停机挂牌再检修",
+            "status": "ok",
+            "detail": {
+              "note": "同意受控派单，先停机挂牌再检修",
+              "stage": "gate",
+              "decision": "approve"
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.905530+08:00",
+            "kind": "plan",
+            "title": "生成工具计划",
+            "note": "计划工具：ticket.read、ticket.assign",
+            "status": "ok",
+            "detail": {
+              "tools": [
+                "ticket.read",
+                "ticket.assign"
+              ],
+              "explanation": {
+                "source": "rule",
+                "weights": {
+                  "sla": 0.2,
+                  "load": 0.25,
+                  "near": 0.15,
+                  "skill": 0.4
+                },
+                "candidates": [
+                  {
+                    "name": "维修主管",
+                    "score": 0.77,
+                    "user_id": 2,
+                    "skill_hit": 1,
+                    "active_load": 0
+                  },
+                  {
+                    "name": "维修工程师",
+                    "score": 0.4817,
+                    "user_id": 4,
+                    "skill_hit": 1,
+                    "active_load": 5
+                  }
+                ],
+                "rule_version": "dispatch-rule-v1"
+              }
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.930664+08:00",
+            "kind": "tool",
+            "title": "执行工具 ticket.read",
+            "note": "状态 succeeded｜重试 0｜幂等键 b9f63df5db981847…",
+            "status": "succeeded",
+            "detail": {
+              "args": {
+                "_actor_id": 2,
+                "ticket_no": "GD1202105317"
+              },
+              "result": {
+                "status": "reviewing",
+                "priority": "P1",
+                "ticket_no": "GD1202105317",
+                "ai_category": "safety",
+                "assignee_id": null,
+                "org_unit_id": null,
+                "ai_confidence": 0.833,
+                "ai_review_status": "pending"
+              },
+              "error": null
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.948324+08:00",
+            "kind": "tool",
+            "title": "执行工具 ticket.assign",
+            "note": "状态 succeeded｜重试 0｜幂等键 aa7f845f90da56ab…",
+            "status": "succeeded",
+            "detail": {
+              "args": {
+                "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）",
+                "_actor_id": 2,
+                "assignee_id": 2
+              },
+              "result": {
+                "status": "reviewing",
+                "ticket_no": "GD1202105317",
+                "assignee_id": 2
+              },
+              "error": null
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.952612+08:00",
+            "kind": "effect",
+            "title": "工具副作用：派单落库",
+            "note": "写 tickets.assignee_id + 审计",
+            "status": "ok",
+            "detail": {
+              "to": 2,
+              "from": null,
+              "reason": "AI 受控派单（dispatch-rule-v1, score=0.77）"
+            }
+          },
+          {
+            "at": "2026-12-02T10:53:23.984515+08:00",
+            "kind": "verify",
+            "title": "复核与收尾",
+            "note": "成功 2 / 跳过 0 / 失败 0｜失败类型 无",
+            "status": "ok",
+            "detail": {
+              "failed": 0,
+              "skipped": 0,
+              "degraded": false,
+              "succeeded": 2,
+              "failure_kind": "",
+              "dispatch_explanation": {
+                "source": "rule",
+                "weights": {
+                  "sla": 0.2,
+                  "load": 0.25,
+                  "near": 0.15,
+                  "skill": 0.4
+                },
+                "candidates": [
+                  {
+                    "name": "维修主管",
+                    "score": 0.77,
+                    "user_id": 2,
+                    "skill_hit": 1,
+                    "active_load": 0
+                  },
+                  {
+                    "name": "维修工程师",
+                    "score": 0.4817,
+                    "user_id": 4,
+                    "skill_hit": 1,
+                    "active_load": 5
+                  }
+                ],
+                "rule_version": "dispatch-rule-v1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 40,
+      "title": "看板指标",
+      "actor": "admin",
+      "request": "GET /api/dashboard/metrics",
+      "body": null,
+      "status": 200,
+      "ms": 42,
+      "ok": true,
+      "response": {
+        "tenant_id": 1,
+        "total_tickets": 32,
+        "closed_tickets": 7,
+        "response_metrics": {
+          "with_response": 14,
+          "on_time": 14,
+          "on_time_rate": 1.0,
+          "rate_basis": "approximate: 自然分钟近似，精确工作分钟见 sla.py",
+          "target": 0.95
+        },
+        "sla": {
+          "overdue_open": 0,
+          "overdue_rate": 0.0,
+          "escalation_by_level": {},
+          "escalation_audit_total": 30,
+          "note": "按当前超时工单实时推导；audit_total 为历史累计（含评测痕迹，不可删）"
+        },
+        "automation": {
+          "human_takeover_tickets": 0,
+          "human_takeover_rate": 0.0,
+          "target_range": [
+            0.1,
+            0.3
+          ]
+        },
+        "end_to_end": {
+          "closed_clean": 7,
+          "success_rate": 0.2188,
+          "target": 0.9
+        },
+        "duration": {
+          "closed_samples": 7,
+          "mttr_hours": 0.0,
+          "basis": "已关闭工单 平均(闭单时间-建单时间)，自然时长近似；挂起时段未扣除"
+        },
+        "quality": {
+          "inspections": 3,
+          "by_result": {
+            "rework": 3
+          },
+          "pass_rate": 0.0
+        },
+        "tool_executions": {
+          "by_status": {
+            "failed": 3,
+            "succeeded": 39,
+            "skipped": 5
+          },
+          "success_rate": 0.8298,
+          "idempotent_replay_rate": 0.1064
+        },
+        "cost": {
+          "llm_tickets": 0,
+          "total_tokens": 0,
+          "tokens_per_ticket": 0.0
+        },
+        "degraded_events": 0
+      }
+    },
+    {
+      "step": 41,
+      "title": "可控智能化灰度指标",
+      "actor": "admin",
+      "request": "GET /api/automation/metrics",
+      "body": null,
+      "status": 200,
+      "ms": 14,
+      "ok": true,
+      "response": {
+        "tenant_id": 1,
+        "tickets": 32,
+        "ai_pending": 32,
+        "ai_approved": 0,
+        "automation_rate": 0.0,
+        "tool_executions": {
+          "failed": 3,
+          "succeeded": 39,
+          "skipped": 5
+        },
+        "human_decisions": {
+          "approve": 7
+        },
+        "feedback": {},
+        "degraded_events": 0
+      }
+    },
+    {
+      "step": 42,
+      "title": "知识库检索（带依据）",
+      "actor": "kbadmin",
+      "request": "POST /api/kb/search",
+      "body": {
+        "query": "主轴异响 轴承磨损 处理",
+        "top_k": 3
+      },
+      "status": 200,
+      "ms": 1515,
+      "ok": true,
+      "response": {
+        "query": "主轴异响 轴承磨损 处理",
+        "answerable": true,
+        "reason": "命中 1 条证据（引擎 hybrid-rrf[pgroonga]+rerank），最高分 1.0000",
+        "hits": [
+          {
+            "doc_no": "EQ-2024-001",
+            "title": "CNC加工中心主轴异响报警 SPINDLE-ALARM-207",
+            "source_uri": "mes://sop/EQ-2024-001",
+            "source_version": "v2",
+            "category": "设备维修",
+            "chunk_index": 0,
+            "chunk_text": "故障代码 SPINDLE-ALARM-207，机型 DMG-MORI DMC 850V。现象：主轴转速 8000rpm 以上出现尖锐异响，振动值超 4.5mm/s。处理记录：2024-11-12 夜班操作工报修，维修班组拆检发现主轴前轴承 7014C 滚珠保持架磨损，油脂老化发黑。处理步骤：1.急停断电挂牌；2.拆卸主轴总成送专业维修；3.更换前后轴承组并重新动平衡；4.空载试运行 2 小时振动降至 1.2mm/s 合格。备件型号 7014C/P4 角接触轴承，供应商备货周期 5 天。维修联系人 [手机号已脱敏]。",
+            "similarity": 0.6851,
+            "score": 1.0
+          }
+        ],
+        "threshold": 0.46,
+        "top_k": 3,
+        "embedding_model": "text-embedding-v4",
+        "search_engine": "hybrid-rrf[pgroonga]+rerank",
+        "rerank": {
+          "applied": true,
+          "model": "qwen3.7-text-rerank"
+        },
+        "fallback_to_human": false,
+        "audit_detail": {
+          "query": "主轴异响 轴承磨损 处理",
+          "top_k": 3,
+          "threshold": 0.46,
+          "embedding_model": "text-embedding-v4",
+          "search_engine": "hybrid-rrf[pgroonga]+rerank",
+          "keyword_engine": "pgroonga",
+          "rerank": {
+            "applied": true,
+            "model": "qwen3.7-text-rerank"
+          },
+          "hit_count": 1,
+          "doc_nos": [
+            "EQ-2024-001"
+          ],
+          "answerable": true
+        }
+      }
+    }
+  ]
+}
