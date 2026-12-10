@@ -1,0 +1,137 @@
+[
+  {
+    "name": "ticket_reply_perm_seeded",
+    "pass": true,
+    "detail": "count=1"
+  },
+  {
+    "name": "reply_notify_rule_seeded",
+    "pass": true,
+    "detail": "count=1"
+  },
+  {
+    "name": "reply_notify_tpl_seeded",
+    "pass": true,
+    "detail": "count=1"
+  },
+  {
+    "name": "gate_missing",
+    "pass": true,
+    "detail": "人工决策为 '未审核'，仅 approve/edit 后可发布；reject 或未审核一律拒绝"
+  },
+  {
+    "name": "gate_waiting",
+    "pass": true,
+    "detail": "工单仍在人工闸门等待中，尚未审核，禁止发布"
+  },
+  {
+    "name": "gate_reject",
+    "pass": true,
+    "detail": "人工决策为 'reject'，仅 approve/edit 后可发布；reject 或未审核一律拒绝"
+  },
+  {
+    "name": "gate_empty_draft",
+    "pass": true,
+    "detail": "定稿草稿为空，禁止发送空回复"
+  },
+  {
+    "name": "gate_approve_ok",
+    "pass": true,
+    "detail": "定稿A"
+  },
+  {
+    "name": "gate_edit_ok",
+    "pass": true,
+    "detail": "客服修改后的定稿B"
+  },
+  {
+    "name": "idem_deterministic",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "idem_content_sensitive",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "idem_decision_sensitive",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "idem_length_ok",
+    "pass": true,
+    "detail": "len=64"
+  },
+  {
+    "name": "publish_first",
+    "pass": true,
+    "detail": "{'published': True, 'replay': False, 'reply_id': 2, 'comment_id': 22, 'ticket_no"
+  },
+  {
+    "name": "publish_idempotent_replay",
+    "pass": true,
+    "detail": "{'published': True, 'replay': True, 'reply_id': 2, 'ticket_no': 'GD1130151946', "
+  },
+  {
+    "name": "reply_row_content",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "reply_row_decision",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "reply_row_status_sent",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "comment_customer_visible",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "audit_written",
+    "pass": true,
+    "detail": "count=1"
+  },
+  {
+    "name": "publish_reject_blocked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "publish_waiting_blocked",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "publish_edit_decision",
+    "pass": true,
+    "detail": "{'published': True, 'replay': False, 'reply_id': 3, 'comment_id': 23, 'ticket_no"
+  },
+  {
+    "name": "edit_keeps_no_ai_draft",
+    "pass": true,
+    "detail": "ai_draft=None"
+  },
+  {
+    "name": "ai_no_publish_permission",
+    "pass": true,
+    "detail": "status=403"
+  },
+  {
+    "name": "list_replies_200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "name": "list_contains_published",
+    "pass": true,
+    "detail": "n=2"
+  }
+]
