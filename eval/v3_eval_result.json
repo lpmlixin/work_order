@@ -1,0 +1,152 @@
+[
+  {
+    "name": "rule_has_flow_perm",
+    "pass": true,
+    "detail": "{'all': ['flow:submit_review'], 'any': ['flow:admin_override']}"
+  },
+  {
+    "name": "flow_perm_allows",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "flow_perm_denies",
+    "pass": true,
+    "detail": "403: 流转 raised→reviewing 需全部权限：flow:submit_review；或任一权限：flow"
+  },
+  {
+    "name": "flow_admin_override",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "legacy_role_fallback",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "custom_role_loaded",
+    "pass": true,
+    "detail": "roles=['sys_admin', 'v3test_custom']"
+  },
+  {
+    "name": "custom_role_cleanup",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "cond_min_level",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "cond_max_level_reject",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "cond_priority_list",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "cond_empty_any",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "recipients_role",
+    "pass": true,
+    "detail": "ids=[2]"
+  },
+  {
+    "name": "recipients_stale_manager_empty",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "plant_manager_exists",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "sla_l2_rule_plant_manager",
+    "pass": true,
+    "detail": "{'roles': ['supervisor', 'plant_manager']}"
+  },
+  {
+    "name": "preview_http_200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "name": "preview_matched_l2",
+    "pass": true,
+    "detail": "matched=1"
+  },
+  {
+    "name": "preview_stop_on_match",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mask_phone",
+    "pass": true,
+    "detail": "联系[手机号已脱敏]，身份证[身份证已脱敏]，[邮箱已脱敏]"
+  },
+  {
+    "name": "mask_idcard",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mask_email",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mask_none_passthrough",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mask_full_hide",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "mask_default_safe",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "ticket_dict_masked_default",
+    "pass": true,
+    "detail": "联系[手机号已脱敏]，身份证[身份证已脱敏]，[邮箱已脱敏]"
+  },
+  {
+    "name": "rbac_roles_http_200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "name": "rbac_roles_has_builtin",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "rbac_roles_has_plant_manager",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "rbac_perms_http_200",
+    "pass": true,
+    "detail": "status=200"
+  },
+  {
+    "name": "rbac_denies_no_perm",
+    "pass": true,
+    "detail": "status=403"
+  }
+]
