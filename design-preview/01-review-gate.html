@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审核闸门工作台 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .review-layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+  .queue-card { padding: 0; overflow: hidden; }
+  .queue-head { padding: 16px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .queue-item { padding: 14px 18px; border-bottom: 1px solid var(--line-soft); cursor: pointer; transition: .15s; }
+  .queue-item:hover { background: var(--surface-2); }
+  .queue-item.active { background: var(--green-50); border-left: 3px solid var(--green-600); padding-left: 15px; }
+  .queue-item .t-no { font-size: 12px; color: var(--green-700); font-weight: 700; }
+  .queue-item .t-title { font-size: 13px; font-weight: 600; margin: 4px 0 8px; color: var(--ink-900); }
+  .queue-item .meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .conf-bar { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 9px; }
+  .conf-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green-400), var(--green-600)); }
+
+  .draft-box { border: 1px solid var(--green-200); background: var(--green-50); border-radius: var(--r-md); padding: 18px; position: relative; }
+  .draft-box .ai-tag { position: absolute; top: -11px; left: 16px; background: var(--green-600); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 12px; }
+  .draft-box .draft-text { font-size: 14px; line-height: 1.85; color: var(--ink-900); margin-top: 6px; }
+  .draft-box .edit-hint { font-size: 11px; color: var(--green-700); opacity: .8; margin-top: 10px; }
+
+  .evidence-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 12px; }
+  .evidence-item:last-child { border-bottom: 0; }
+  .evidence-item .src { color: var(--green-700); font-weight: 600; white-space: nowrap; }
+  .evidence-item .score { color: var(--ink-400); margin-left: auto; white-space: nowrap; }
+
+  .signal-row { display: flex; align-items: center; gap: 10px; margin: 9px 0; font-size: 12px; }
+  .signal-row .nm { width: 96px; color: var(--ink-500); }
+  .signal-row .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .signal-row .bar i { display: block; height: 100%; background: var(--green-500); border-radius: 3px; }
+  .signal-row .vl { width: 34px; text-align: right; color: var(--ink-700); font-weight: 600; }
+
+  .gate-actions { position: sticky; bottom: 0; background: var(--surface); padding: 16px 20px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); display: flex; gap: 10px; align-items: center; }
+  .step-flow { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-400); }
+  .step-flow .s { padding: 4px 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+  .step-flow .s.done { background: var(--green-50); color: var(--green-700); border-color: var(--green-200); }
+  .step-flow .s.now { background: var(--green-600); color: #fff; border-color: var(--green-600); font-weight: 700; }
+  .step-flow .arrow { color: var(--ink-300); }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 01</b> 审核闸门工作台 —— AI 起草 → 人工审核 → 客服发送闭环
+  <span class="spacer"></span>
+  <a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">智</div>
+      <div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <a class="nav-item" href="#"><span class="ic">▦</span> 工单看板</a>
+      <a class="nav-item" href="#"><span class="ic">▤</span> 工单列表</a>
+      <a class="nav-item active" href="#"><span class="ic"></span> 审核闸门 <span class="badge-mini">6</span></a>
+      <div class="nav-group">智能体</div>
+      <a class="nav-item" href="#"><span class="ic"></span> AI 起草记录</a>
+      <a class="nav-item" href="#"><span class="ic">◈</span> 质检复核</a>
+      <div class="nav-group">管理</div>
+      <a class="nav-item" href="#"><span class="ic"></span> 通知规则</a>
+      <a class="nav-item" href="#"><span class="ic">◉</span> 角色权限</a>
+      <a class="nav-item" href="#"><span class="ic">▥</span> 数据看板</a>
+    </nav>
+    <div class="foot">Demo 租户 · v3.1</div>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">工作台 / <b>审核闸门</b></div>
+      <div class="spacer"></div>
+      <div class="searchbox"><span>⌕</span> 搜索工单号 / 标题</div>
+      <div class="icon-btn"><span class="dot"></span></div>
+      <div class="avatar">服</div>
+      <div class="user-meta"><div class="n">客服小林</div><div class="r">客服专员</div></div>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div><h1>审核闸门</h1><p>AI 已完成起草，请审核确认后发布给客户 · 共 6 条待处理</p></div>
+        <div class="spacer"></div>
+        <div class="step-flow">
+          <span class="s done">① AI 起草</span><span class="arrow">→</span>
+          <span class="s now">② 人工审核</span><span class="arrow">→</span>
+          <span class="s">③ 发布客户</span>
+        </div>
+      </div>
+
+      <div class="review-layout">
+        <!-- 待审队列 -->
+        <section class="card queue-card">
+          <div class="queue-head">
+            <div class="card-title"><span class="ripple"></span>待审队列</div>
+            <div class="spacer"></div>
+            <span class="badge b-orange"><span class="p"></span> 6 条</span>
+          </div>
+          <div class="queue-item active">
+            <div class="t-no">GD1130151946</div>
+            <div class="t-title">3号机床主轴异响处理方案</div>
+            <div class="meta"><span class="badge b-blue st-raised">待审核</span><span class="badge b-red">P1</span><span class="tiny muted">设备类</span></div>
+            <div class="conf-bar"><i style="width:86%"></i></div>
+            <div class="tiny muted" style="margin-top:4px">置信度 0.863 · 自动分档</div>
+          </div>
+          <div class="queue-item">
+            <div class="t-no">GD1130152729</div>
+            <div class="t-title">液压系统压力异常排查</div>
+            <div class="meta"><span class="badge b-blue st-raised">待审核</span><span class="badge b-orange">P2</span><span class="tiny muted">设备类</span></div>
+            <div class="conf-bar"><i style="width:72%"></i></div>
+            <div class="tiny muted" style="margin-top:4px">置信度 0.720 · 交叉复判</div>
+          </div>
+          <div class="queue-item">
+            <div class="t-no">GD1130155004</div>
+            <div class="t-title">质检复检不合格返工确认</div>
+            <div class="meta"><span class="badge b-blue st-raised">待审核</span><span class="badge b-gray">P3</span><span class="tiny muted">质量类</span></div>
+            <div class="conf-bar"><i style="width:64%"></i></div>
+            <div class="tiny muted" style="margin-top:4px">置信度 0.641 · 需人工确认</div>
+          </div>
+          <div class="queue-item">
+            <div class="t-no">GD1130156102</div>
+            <div class="t-title">客户退款金额审批</div>
+            <div class="meta"><span class="badge b-blue st-raised">待审核</span><span class="badge b-red">P1</span><span class="tiny muted">财务类</span></div>
+            <div class="conf-bar"><i style="width:91%"></i></div>
+            <div class="tiny muted" style="margin-top:4px">置信度 0.910 · 高风险金额强制人工</div>
+          </div>
+        </section>
+
+        <!-- 审核详情 -->
+        <section class="card" style="padding:22px">
+          <div class="flex" style="margin-bottom:18px">
+            <div>
+              <div class="tno mono" style="font-size:13px">GD1130151946</div>
+              <div style="font-size:17px;font-weight:700;margin-top:2px">3号机床主轴异响处理方案</div>
+            </div>
+            <div class="spacer"></div>
+            <span class="badge b-green"><span class="p"></span> AI 起草完成</span>
+          </div>
+
+          <div class="notice notice-green" style="margin-bottom:20px">
+            <span class="ic"></span>
+            <div><b>AI 建议仅作草稿</b>，不会直接发送给客户。请核对下方证据与置信度，编辑确认后再点击「审核并发布」。所有操作将写入审计日志。</div>
+          </div>
+
+          <!-- 可编辑草稿 -->
+          <div class="field">
+            <label>回复草稿 <span class="tiny muted" style="font-weight:400">（可直接编辑，AI 原稿留痕对比）</span></label>
+            <div class="draft-box">
+              <span class="ai-tag"> AI 起草</span>
+              <div class="draft-text" contenteditable="true" spellcheck="false">您好，关于3号机床主轴异响问题：建议先停机检查主轴轴承，若轴承磨损则按设备保养手册第4.2节更换轴承，更换后复测振动值至正常范围（≤2.8mm/s）。相关操作已同步派单至设备工程师。</div>
+              <div class="edit-hint"> 点击文字即可编辑 · 编辑后发布将记录为「人工修订稿」</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px">
+            <!-- 置信度信号 -->
+            <div>
+              <div class="card-title" style="font-size:13px;margin-bottom:12px"><span class="ripple"></span>置信度四信号</div>
+              <div class="signal-row"><span class="nm">意图匹配</span><span class="bar"><i style="width:100%"></i></span><span class="vl">1.00</span></div>
+              <div class="signal-row"><span class="nm">槽位完整</span><span class="bar"><i style="width:100%"></i></span><span class="vl">1.00</span></div>
+              <div class="signal-row"><span class="nm">规则命中</span><span class="bar"><i style="width:80%"></i></span><span class="vl">0.80</span></div>
+              <div class="signal-row"><span class="nm">历史一致</span><span class="bar"><i style="width:70%"></i></span><span class="vl">0.70</span></div>
+              <div class="flex tiny" style="margin-top:10px;color:var(--ink-500)">
+                综合 <b style="color:var(--green-700);font-size:14px;margin:0 4px">0.863</b> · 高置信 + 低风险 → 可自动分档
+              </div>
+            </div>
+            <!-- 证据链 -->
+            <div>
+              <div class="card-title" style="font-size:13px;margin-bottom:8px"><span class="ripple"></span>证据链（3 条）</div>
+              <div class="evidence-item"><span class="src">EQP-MANUAL-v3</span><span>主轴轴承更换步骤 4.2 节</span><span class="score">0.94</span></div>
+              <div class="evidence-item"><span class="src">SOP-DEVICE-07</span><span>设备异响诊断流程</span><span class="score">0.89</span></div>
+              <div class="evidence-item"><span class="src">CASE-H-2281</span><span>历史同类工单处理记录</span><span class="score">0.81</span></div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:20px">
+            <label>审核备注 <span class="tiny muted" style="font-weight:400">（选填，写入审计）</span></label>
+            <input class="input" placeholder="如：已电话确认客户停机时间，方案无误">
+          </div>
+
+          <!-- 操作条 -->
+          <div class="gate-actions">
+            <button class="btn btn-danger">· 驳回</button>
+            <button class="btn btn-ghost"> 仅保存编辑</button>
+            <div class="spacer"></div>
+            <span class="tiny muted">发布后将通知报修人</span>
+            <button class="btn btn-primary btn-lg">· 审核并发布</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
