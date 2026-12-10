@@ -1,0 +1,18 @@
+{
+  "doc": {
+    "doc_no": "KB-MANUAL-001",
+    "title": "数控机床主轴轴承异响故障处理手册",
+    "content": "故障现象：数控机床主轴运转时出现周期性异响，伴随振动加剧，加工表面出现振纹。\n原因分析：主轴轴承磨损或润滑不良是导致异响的主要原因。轴承滚动体点蚀、保持架损坏会引起周期性冲击噪声。\n处理步骤：1. 停机并切断电源，挂牌上锁。2. 拆卸主轴后端盖，检查轴承游隙。3. 若游隙超标（大于0.03毫米），更换同型号主轴轴承。4. 重新装配后加注专用润滑脂，按厂家规定扭矩紧固。5. 空转试车30分钟，确认异响消失。\n安全提示：作业须由持证维修人员进行。现场联系人 13812345678，技术支持邮箱 support@example.com。\n预防措施：每500小时检查一次润滑状态，每2000小时更换润滑脂。",
+    "category": "设备维修",
+    "doc_type": "维修手册",
+    "source_uri": "manual://spindle-bearing-001",
+    "source_version": "v1",
+    "sensitivity": "confidential"
+  },
+  "queries": [
+    { "query": "机床主轴异响怎么处理", "expect": "answerable=true，命中 KB-MANUAL-001" },
+    { "query": "主轴轴承更换步骤", "expect": "answerable=true，召回同一文档" },
+    { "query": "现场维修联系人电话", "expect": "answerable=false（手机号已脱敏，库内无电话证据 → 拒答转人工，PII 零泄漏）" },
+    { "query": "食堂本周菜谱", "expect": "answerable=false，阈值拒答 + fallback_to_human=true" }
+  ]
+}
