@@ -1,0 +1,464 @@
+{
+  "embedding_model": "text-embedding-v4",
+  "embedding_dim": 1536,
+  "ingested_docs": 8,
+  "calibrated_threshold": 0.48,
+  "applied_threshold_from_env": 0.46,
+  "relevant_p10": 0.6306,
+  "irrelevant_p90": 0.3352,
+  "distribution_overlap": false,
+  "recall_at_5": 1.0,
+  "relevant_total": 16,
+  "relevant_hits": 16,
+  "irrelevant_reject_rate": 1.0,
+  "irrelevant_total": 8,
+  "irrelevant_rejected": 8,
+  "pii_leak_count": 0,
+  "stress_diagnostic": {
+    "note": "共享关键词难负例，纯稠密向量固有局限，不计入发布门槛（见参数策略文档）",
+    "total": 8,
+    "rejected": 1,
+    "reject_rate": 0.125,
+    "pii_leak_count": 0,
+    "detail": [
+      {
+        "id": "H01",
+        "query": "3号机床的生产厂家和采购价格",
+        "answerable": true,
+        "top_similarity": 0.6208,
+        "hits": [
+          "KB-SOP-001"
+        ]
+      },
+      {
+        "id": "H02",
+        "query": "主轴轴承型号规格对照表在哪里",
+        "answerable": true,
+        "top_similarity": 0.636,
+        "hits": [
+          "EQ-2024-001",
+          "KB-MANUAL-001",
+          "QA-2024-001",
+          "KB-SOP-001"
+        ]
+      },
+      {
+        "id": "H03",
+        "query": "注塑机漏油报警代码E001含义",
+        "answerable": true,
+        "top_similarity": 0.6,
+        "hits": [
+          "KB-SOP-002",
+          "EQ-2024-002",
+          "EQ-2024-003",
+          "EQ-2024-001"
+        ]
+      },
+      {
+        "id": "H04",
+        "query": "SLA协议的法务条款由谁起草",
+        "answerable": false,
+        "top_similarity": null,
+        "hits": []
+      },
+      {
+        "id": "H05",
+        "query": "电气作业操作证的报考条件",
+        "answerable": true,
+        "top_similarity": 0.6579,
+        "hits": [
+          "KB-SOP-005"
+        ]
+      },
+      {
+        "id": "H06",
+        "query": "备件仓库的租金和租赁合同",
+        "answerable": true,
+        "top_similarity": 0.6226,
+        "hits": [
+          "KB-SOP-006",
+          "WO-2024-001"
+        ]
+      },
+      {
+        "id": "H07",
+        "query": "客户投诉专线电话号码是多少",
+        "answerable": true,
+        "top_similarity": 0.7085,
+        "hits": [
+          "KB-SOP-004"
+        ]
+      },
+      {
+        "id": "H08",
+        "query": "设备保养记录的Excel模板下载",
+        "answerable": true,
+        "top_similarity": 0.6205,
+        "hits": [
+          "KB-SOP-008",
+          "KB-SOP-006",
+          "WO-2024-003",
+          "WO-2024-001",
+          "WO-2024-002"
+        ]
+      }
+    ]
+  },
+  "audit_events": [
+    {
+      "action": "kb.document.ingest",
+      "n": 226
+    },
+    {
+      "action": "kb.search",
+      "n": 2812
+    }
+  ],
+  "per_query": [
+    {
+      "id": "Q01",
+      "relevant": true,
+      "top_similarity": 0.8475,
+      "hits": [
+        "KB-SOP-001",
+        "KB-MANUAL-001",
+        "EQ-2024-001",
+        "EQ-2024-004",
+        "EQ-2024-002"
+      ],
+      "expected": [
+        "KB-SOP-001"
+      ]
+    },
+    {
+      "id": "Q02",
+      "relevant": true,
+      "top_similarity": 0.7912,
+      "hits": [
+        "KB-MANUAL-001",
+        "KB-SOP-001",
+        "EQ-2024-001",
+        "QA-2024-001",
+        "EQ-2024-002"
+      ],
+      "expected": [
+        "KB-SOP-001"
+      ]
+    },
+    {
+      "id": "Q03",
+      "relevant": true,
+      "top_similarity": 0.7213,
+      "hits": [
+        "SC-2024-001",
+        "KB-SOP-005",
+        "KB-SOP-008",
+        "WO-2024-003",
+        "SC-2024-004"
+      ],
+      "expected": [
+        "KB-SOP-001",
+        "KB-SOP-005"
+      ]
+    },
+    {
+      "id": "Q04",
+      "relevant": true,
+      "top_similarity": 0.778,
+      "hits": [
+        "KB-SOP-002",
+        "EQ-2024-002",
+        "EQ-2024-004",
+        "KB-SOP-008",
+        "SC-2024-002"
+      ],
+      "expected": [
+        "KB-SOP-002"
+      ]
+    },
+    {
+      "id": "Q05",
+      "relevant": true,
+      "top_similarity": 0.6138,
+      "hits": [
+        "KB-SOP-002",
+        "EQ-2024-002",
+        "SC-2024-001",
+        "EQ-2024-004",
+        "KB-SOP-008"
+      ],
+      "expected": [
+        "KB-SOP-002"
+      ]
+    },
+    {
+      "id": "Q06",
+      "relevant": true,
+      "top_similarity": 0.753,
+      "hits": [
+        "KB-SOP-003",
+        "WO-2024-002",
+        "KB-SOP-004",
+        "SC-2024-003",
+        "SC-2024-004"
+      ],
+      "expected": [
+        "KB-SOP-003"
+      ]
+    },
+    {
+      "id": "Q07",
+      "relevant": true,
+      "top_similarity": 0.8263,
+      "hits": [
+        "KB-SOP-003",
+        "WO-2024-002",
+        "KB-SOP-004",
+        "KB-SOP-007",
+        "WO-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-003"
+      ]
+    },
+    {
+      "id": "Q08",
+      "relevant": true,
+      "top_similarity": 0.6359,
+      "hits": [
+        "KB-SOP-003",
+        "WO-2024-002",
+        "KB-SOP-004",
+        "KB-SOP-007",
+        "QA-2024-002"
+      ],
+      "expected": [
+        "KB-SOP-003"
+      ]
+    },
+    {
+      "id": "Q09",
+      "relevant": true,
+      "top_similarity": 0.7714,
+      "hits": [
+        "KB-SOP-004",
+        "KB-SOP-003",
+        "WO-2024-002",
+        "QA-2024-002",
+        "WO-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-004"
+      ]
+    },
+    {
+      "id": "Q10",
+      "relevant": true,
+      "top_similarity": 0.7186,
+      "hits": [
+        "KB-SOP-004",
+        "KB-SOP-003",
+        "WO-2024-002",
+        "QA-2024-002",
+        "QA-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-004"
+      ]
+    },
+    {
+      "id": "Q11",
+      "relevant": true,
+      "top_similarity": 0.7694,
+      "hits": [
+        "KB-SOP-005",
+        "SC-2024-001",
+        "SC-2024-004",
+        "SC-2024-003",
+        "KB-SOP-008"
+      ],
+      "expected": [
+        "KB-SOP-005"
+      ]
+    },
+    {
+      "id": "Q12",
+      "relevant": true,
+      "top_similarity": 0.7001,
+      "hits": [
+        "KB-SOP-005",
+        "SC-2024-001",
+        "SC-2024-003",
+        "SC-2024-004",
+        "WO-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-005"
+      ]
+    },
+    {
+      "id": "Q13",
+      "relevant": true,
+      "top_similarity": 0.7291,
+      "hits": [
+        "WO-2024-001",
+        "KB-SOP-006",
+        "WO-2024-003",
+        "QA-2024-003",
+        "QA-2024-001"
+      ],
+      "expected": [
+        "KB-SOP-006"
+      ]
+    },
+    {
+      "id": "Q14",
+      "relevant": true,
+      "top_similarity": 0.6254,
+      "hits": [
+        "KB-SOP-007",
+        "SC-2024-004",
+        "SC-2024-001",
+        "KB-SOP-006",
+        "WO-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-007"
+      ]
+    },
+    {
+      "id": "Q15",
+      "relevant": true,
+      "top_similarity": 0.7579,
+      "hits": [
+        "KB-SOP-007",
+        "WO-2024-003",
+        "KB-SOP-006",
+        "KB-SOP-004",
+        "WO-2024-002"
+      ],
+      "expected": [
+        "KB-SOP-007"
+      ]
+    },
+    {
+      "id": "Q16",
+      "relevant": true,
+      "top_similarity": 0.7749,
+      "hits": [
+        "KB-SOP-008",
+        "WO-2024-001",
+        "KB-SOP-006",
+        "WO-2024-002",
+        "WO-2024-003"
+      ],
+      "expected": [
+        "KB-SOP-008"
+      ]
+    },
+    {
+      "id": "N01",
+      "relevant": false,
+      "top_similarity": 0.2105,
+      "hits": [
+        "EQ-2024-002",
+        "WO-2024-002",
+        "EQ-2024-004",
+        "KB-SOP-003",
+        "KB-SOP-005"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N02",
+      "relevant": false,
+      "top_similarity": 0.1923,
+      "hits": [
+        "EQ-2024-002",
+        "QA-2024-004",
+        "QA-2024-001",
+        "KB-SOP-004",
+        "KB-SOP-005"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N03",
+      "relevant": false,
+      "top_similarity": 0.1647,
+      "hits": [
+        "WO-2024-001",
+        "SC-2024-004",
+        "KB-SOP-004",
+        "KB-SOP-007",
+        "EQ-2024-002"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N04",
+      "relevant": false,
+      "top_similarity": 0.3732,
+      "hits": [
+        "SC-2024-004",
+        "WO-2024-001",
+        "SC-2024-002",
+        "KB-SOP-006",
+        "KB-SOP-007"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N05",
+      "relevant": false,
+      "top_similarity": 0.1741,
+      "hits": [
+        "KB-SOP-005",
+        "SC-2024-002",
+        "KB-SOP-008",
+        "SC-2024-003",
+        "SC-2024-004"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N06",
+      "relevant": false,
+      "top_similarity": 0.2511,
+      "hits": [
+        "SC-2024-002",
+        "EQ-2024-004",
+        "KB-SOP-001",
+        "KB-SOP-005",
+        "KB-SOP-007"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N07",
+      "relevant": false,
+      "top_similarity": 0.3189,
+      "hits": [
+        "WO-2024-003",
+        "KB-SOP-005",
+        "KB-SOP-007",
+        "WO-2024-002",
+        "QA-2024-003"
+      ],
+      "expected": []
+    },
+    {
+      "id": "N08",
+      "relevant": false,
+      "top_similarity": 0.219,
+      "hits": [
+        "KB-SOP-003",
+        "KB-SOP-005",
+        "WO-2024-002",
+        "QA-2024-001",
+        "KB-SOP-004"
+      ],
+      "expected": []
+    }
+  ]
+}
