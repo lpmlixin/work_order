@@ -1,0 +1,50 @@
+{
+  "classify": {
+    "n": 5,
+    "mean_ms": 2375.8,
+    "p50_ms": 2602.9,
+    "p95_ms": 2833.9,
+    "min_ms": 1572.3,
+    "max_ms": 2912.8
+  },
+  "retrieve": {
+    "n": 5,
+    "mean_ms": 1770.5,
+    "p50_ms": 1798.1,
+    "p95_ms": 1857.7,
+    "min_ms": 1598.8,
+    "max_ms": 1869.6
+  },
+  "draft": {
+    "n": 5,
+    "mean_ms": 12153.2,
+    "p50_ms": 10088.0,
+    "p95_ms": 16349.8,
+    "min_ms": 7554.0,
+    "max_ms": 16840.2
+  },
+  "run_e2e": {
+    "n": 5,
+    "mean_ms": 31266.3,
+    "p50_ms": 21596.8,
+    "p95_ms": 22145.2,
+    "min_ms": 13456.5,
+    "max_ms": 79594.2
+  },
+  "tool_phase": {
+    "n": 5,
+    "mean_ms": 52.1,
+    "p50_ms": 48.6,
+    "p95_ms": 56.6,
+    "min_ms": 44.9,
+    "max_ms": 64.5
+  },
+  "_notes": [
+    "PERF-7bc6094bd9: assign succeeded",
+    "PERF-055adba640: assign succeeded",
+    "PERF-78a4ab5566: assign succeeded",
+    "PERF-06909af09a: assign succeeded",
+    "PERF-ded0dad365: assign succeeded"
+  ],
+  "_dispatch_mode": "auto (TOOL_AUTO_DISPATCH=true)"
+}
