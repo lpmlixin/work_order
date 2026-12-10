@@ -1,0 +1,66 @@
+{
+  "total": 12,
+  "passed": 12,
+  "results": [
+    {
+      "name": "registry_allowed",
+      "ok": true,
+      "detail": "['ticket.read', 'user.load', 'ticket.assign', 'ticket.add_comment']"
+    },
+    {
+      "name": "registry_forbidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "schema_invalid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "idempotency_key_stable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "idempotency_claim_once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tool_execute",
+      "ok": true,
+      "detail": "succeeded"
+    },
+    {
+      "name": "tool_replay_skipped",
+      "ok": true,
+      "detail": "idempotent_replay"
+    },
+    {
+      "name": "permission_denied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "failure_classify",
+      "ok": true,
+      "detail": "['business', 'dependency', 'deterministic', 'transient']"
+    },
+    {
+      "name": "failure_retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "failure_consecutive_gate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "retry_worker",
+      "ok": true,
+      "detail": "{'picked': 1, 'succeeded': 1, 'failed': 0}"
+    }
+  ]
+}
