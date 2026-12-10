@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "A_纯向量",
+    "engine": [
+      "vector"
+    ],
+    "recall_at_5": 1.0,
+    "irrelevant_reject": "7/7",
+    "stress_reject": "1/13",
+    "stress_reject_rate": 0.0769,
+    "pii_leak": 0
+  },
+  {
+    "mode": "B_向量+rerank",
+    "engine": [
+      "vector",
+      "vector+rerank"
+    ],
+    "recall_at_5": 1.0,
+    "irrelevant_reject": "7/7",
+    "stress_reject": "13/13",
+    "stress_reject_rate": 1.0,
+    "pii_leak": 0
+  },
+  {
+    "mode": "C_混合+rerank",
+    "engine": [
+      "hybrid-rrf[pgroonga]+rerank"
+    ],
+    "recall_at_5": 1.0,
+    "irrelevant_reject": "7/7",
+    "stress_reject": "13/13",
+    "stress_reject_rate": 1.0,
+    "pii_leak": 0
+  }
+]
