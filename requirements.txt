@@ -1,0 +1,27 @@
+# 智能工单系统 · 后端依赖
+# 安装：pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+
+# Web 框架与校验
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+
+# 数据库与 ORM
+SQLAlchemy>=2.0.30
+psycopg[binary]>=3.1
+
+# 认证
+PyJWT>=2.8
+
+# LangGraph 编排与持久化
+langgraph>=0.2.60
+langgraph-checkpoint-postgres>=2.0
+langchain-core>=0.3
+
+# 向量（知识库阶段启用；先装上，否则 ORM 会降级 vector 列类型）
+pgvector>=0.3
+
+# 工具
+python-dotenv>=1.0
+httpx>=0.27
