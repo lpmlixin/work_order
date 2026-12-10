@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工单列表 · 智能工单系统</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .filter-bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+  .filter-bar .input, .filter-bar .select { width:auto; padding:9px 12px; }
+  .filter-bar .kw { width:230px; }
+  .pager { display:flex; align-items:center; gap:8px; justify-content:flex-end; padding:16px; font-size:12px; color:var(--ink-500); }
+  .pager .pg { padding:5px 11px; border:1px solid var(--line); border-radius:6px; cursor:pointer; background:#fff; }
+  .pager .pg.active { background:var(--green-600); color:#fff; border-color:var(--green-600); font-weight:700; }
+  .ai-mark { display:inline-flex; align-items:center; gap:3px; font-size:10px; color:var(--green-700); background:var(--green-50); padding:2px 7px; border-radius:8px; margin-left:6px; }
+  .sla-warn { color:var(--danger); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="mock-bar">
+  <b>设计稿 03</b> 工单列表 —— 展示 / 筛选 / 状态 / SLA 预警 / 读时脱敏
+  <span class="spacer"></span><a href="index.html">← 返回设计稿索引</a>
+</div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">智</div><div><div class="name">智能工单系统</div><div class="sub">SMART SERVICE DESK</div></div></div>
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <a class="nav-item" href="#"><span class="ic">▦</span> 工单看板</a>
+      <a class="nav-item active" href="#"><span class="ic">▤</span> 工单列表</a>
+      <a class="nav-item" href="01-review-gate.html"><span class="ic"></span> 审核闸门 <span class="badge-mini">6</span></a>
+      <div class="nav-group">智能体</div>
+      <a class="nav-item" href="#"><span class="ic"></span> AI 起草记录</a>
+      <a class="nav-item" href="#"><span class="ic">◈</span> 质检复核</a>
+      <div class="nav-group">管理</div>
+      <a class="nav-item" href="#"><span class="ic"></span> 通知规则</a>
+      <a class="nav-item" href="#"><span class="ic">◉</span> 角色权限</a>
+      <a class="nav-item" href="04-dashboard.html"><span class="ic">▥</span> 数据看板</a>
+    </nav>
+    <div class="foot">Demo 租户 · v3.1</div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">工作台 / <b>工单列表</b></div>
+      <div class="spacer"></div>
+      <div class="searchbox"><span>⌕</span> 搜索工单号 / 标题</div>
+      <div class="icon-btn"><span class="dot"></span></div>
+      <div class="avatar">服</div>
+      <div class="user-meta"><div class="n">客服小林</div><div class="r">客服专员</div></div>
+    </header>
+
+    <main class="content">
+      <div class="page-head">
+        <div><h1>工单列表</h1><p>全部工单 · 支持状态 / 优先级 / 责任人筛选</p></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary">＋ 新建工单</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="label"><span class="ic">▤</span> 工单总数</div><div class="value">1,284</div><div class="delta">本月新增 <span class="up">↑ 12%</span></div></div>
+        <div class="stat"><div class="label"><span class="ic">◷</span> 处理中</div><div class="value">86</div><div class="delta">较昨日 <span class="down">↓ 5</span></div></div>
+        <div class="stat"><div class="label"><span class="ic"></span> 待审核</div><div class="value">6</div><div class="delta">AI 起草完成待发布</div></div>
+        <div class="stat"><div class="label"><span class="ic">!</span> SLA 预警</div><div class="value" style="color:var(--danger)">3</div><div class="delta">即将超时 <span class="up">需关注</span></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-pad" style="padding-bottom:0">
+          <div class="filter-bar">
+            <input class="input kw" placeholder="⌕ 工单号 / 标题 / 报修人">
+            <select class="select"><option>全部状态</option><option>待复核</option><option>处理中</option><option>待验收</option><option>已关闭</option></select>
+            <select class="select"><option>全部优先级</option><option>P1 紧急</option><option>P2 高</option><option>P3 中</option></select>
+            <select class="select"><option>全部责任人</option><option>张工</option><option>李工</option></select>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm">筛选</button>
+            <button class="btn btn-ghost btn-sm">重置</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr>
+              <th>工单号</th><th>标题</th><th>状态</th><th>优先级</th><th>分类</th><th>责任人</th><th>SLA</th><th>更新时间</th><th>操作</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130151946</a></td>
+                <td>3号机床主轴异响处理方案<span class="ai-mark"> AI 已起草</span></td>
+                <td><span class="badge b-blue st-raised">待复核</span></td>
+                <td><span class="badge b-red">P1</span></td>
+                <td>设备</td><td>张工</td>
+                <td class="sla-warn">! 剩 12min</td><td class="tiny">10:24</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130152729</a></td>
+                <td>液压系统压力异常排查</td>
+                <td><span class="badge b-purple st-reviewing">复核中</span></td>
+                <td><span class="badge b-orange">P2</span></td>
+                <td>设备</td><td>李工</td>
+                <td>剩 2h</td><td class="tiny">09:58</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130155004</a></td>
+                <td>质检复检不合格返工</td>
+                <td><span class="badge b-green st-in_progress">处理中</span></td>
+                <td><span class="badge b-gray">P3</span></td>
+                <td>质量</td><td>王工</td>
+                <td>正常</td><td class="tiny">昨天</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130156102</a></td>
+                <td>客户退款金额审批</td>
+                <td><span class="badge b-orange st-pending_review">待验收</span></td>
+                <td><span class="badge b-red">P1</span></td>
+                <td>财务</td><td>财务组</td>
+                <td class="sla-warn">! 已超 8min</td><td class="tiny">昨天</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130157044</a></td>
+                <td>成品外观划痕质量反馈</td>
+                <td><span class="badge b-gray st-closed">已关闭</span></td>
+                <td><span class="badge b-gray">P3</span></td>
+                <td>质量</td><td>王工</td>
+                <td>—</td><td class="tiny">11-28</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+              <tr>
+                <td><a class="tno" href="05-ticket-detail.html">GD1130158821</a></td>
+                <td>装配线传感器误报</td>
+                <td><span class="badge b-red st-reopened">已重开</span></td>
+                <td><span class="badge b-orange">P2</span></td>
+                <td>设备</td><td>张工</td>
+                <td>剩 1h</td><td class="tiny">11-27</td>
+                <td><a class="link" href="05-ticket-detail.html">查看</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager">
+          共 1,284 条 · 第 1/65 页
+          <span class="pg active">1</span><span class="pg">2</span><span class="pg">3</span><span class="pg">…</span><span class="pg">65</span>
+          <button class="btn btn-ghost btn-sm">下一页 ›</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
