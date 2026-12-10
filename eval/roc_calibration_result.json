@@ -1,0 +1,7 @@
+{
+  "status": "insufficient",
+  "tenant_id": 1,
+  "samples": 2,
+  "min_samples": 50,
+  "message": "真实反馈仅 2 条，少于最小标定样本数 50；继续灰度积累"
+}
